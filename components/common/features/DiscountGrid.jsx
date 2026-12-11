@@ -10,10 +10,17 @@ import { useLocale, useTranslations } from "next-intl";
 import { useMenu } from "@/context/MenuContext";
 import Link from "next/link";
 import { renderPrice } from "@/utlis/priceRenderer";
+import { useQaTheme } from "@/utils/qaTheme";
+import {
+  QaRibbonTopRight,
+  QaRibbonBottomLeft,
+  QaSkylineBackdrop,
+} from "@/components/common/QaThemeDecor";
 
 function DiscountGrid({ title, onlyDiscounted = false }) {
   const { isLoading: isMenuLoading, error: isMenuError, currency } = useMenu();
   const locale = useLocale();
+  const isQaTheme = useQaTheme();
   const { addProductToCart, isAddedToCartProducts } = useContextElement();
 
   const [loading, setLoading] = useState(true);
@@ -103,8 +110,59 @@ function DiscountGrid({ title, onlyDiscounted = false }) {
 
           return (
             <div key={i} className="product-card-wrapper">
-              <div className="product-card mb-3 mb-md-4 mb-xxl-5">
+              <div className={`product-card mb-3 mb-md-4 mb-xxl-5${isQaTheme ? " product-card--qa-theme" : ""}`}>
+                {isQaTheme && (
+                  <>
+                    <QaRibbonTopRight />
+                    <QaRibbonBottomLeft />
+                    <QaSkylineBackdrop />
+                  </>
+                )}
                 <div className="pc__img-wrapper" style={{ position: 'relative' }}>
+                  {isQaTheme ? (
+                    <Link
+                      className="pc__img-link"
+                      href={`/${locale}/shop/${removeSpecialCharactersAndAmp(
+                        elm.category_name
+                      )
+                        .split(" ")
+                        .join("-")
+                        .toLowerCase()}/${isSubcategory(
+                        elm.category_name,
+                        elm.subcategory
+                      )}/${removeSpecialCharactersAndAmp(
+                        elm.product_name
+                      )
+                        .split(" ")
+                        .join("-")
+                        .toLowerCase()}`}
+                    >
+                      {elm?.images && (
+                        <>
+                          {JSON.parse(elm.images)[0] && (
+                            <Image
+                              loading="lazy"
+                              src={`${process.env.NEXT_PUBLIC_API_URL}storage/${JSON.parse(elm.images)[0]}`}
+                              width="330"
+                              height="400"
+                              alt={elm.product_name}
+                              className="pc__img"
+                            />
+                          )}
+                          {JSON.parse(elm.images)[1] && (
+                            <Image
+                              loading="lazy"
+                              src={`${process.env.NEXT_PUBLIC_API_URL}storage/${JSON.parse(elm.images)[1]}`}
+                              width="330"
+                              height="400"
+                              alt={elm.product_name}
+                              className="pc__img pc__img-second"
+                            />
+                          )}
+                        </>
+                      )}
+                    </Link>
+                  ) : (
                   <Swiper
                     className="background-img"
                     slidesPerView={1}
@@ -143,34 +201,61 @@ function DiscountGrid({ title, onlyDiscounted = false }) {
                       </SwiperSlide>
                     ))}
                   </Swiper>
-
-                  {/* ✅ Label on top right */}
-                  {elm.label_name && (
-                    <div
-                      style={{ backgroundColor: elm.label_color, zIndex: 1 }}
-                      className="product-label text-uppercase text-white top-0 left-auto right-0 mt-2 mx-2"
-                    >
-                      {elm.label_name}
-                    </div>
                   )}
 
-                  {/* ✅ Discount or Stock Label */}
-                  {elm.product_qty <= 0 ? (
-                    <div
-                      style={{ backgroundColor: "#dc3545", zIndex: 1 }}
-                      className="product-label text-uppercase text-white top-0 left-0 mt-2 mx-2"
-                    >
-                      Out Of Stock
+                  {isQaTheme ? (
+                    <div className="pc__labels-stack">
+                      {elm.label_name && (
+                        <div
+                          style={{ backgroundColor: elm.label_color }}
+                          className="product-label text-uppercase text-white"
+                        >
+                          {elm.label_name}
+                        </div>
+                      )}
+                      {elm.product_qty <= 0 ? (
+                        <div className="product-label text-uppercase text-white label--out-of-stock">
+                          Out Of Stock
+                        </div>
+                      ) : (
+                        isDiscountActive && (
+                          <div className="product-label text-uppercase text-white label--sale">
+                            Sale {elm.discount.value}%
+                          </div>
+                        )
+                      )}
                     </div>
                   ) : (
-                    isDiscountActive && (
-                      <div
-                        style={{ backgroundColor: "#198754", zIndex: 1 }}
-                        className="product-label text-uppercase text-white top-0 left-0 mt-2 mx-2"
-                      >
-                        Sale {elm.discount.value}%
-                      </div>
-                    )
+                    <>
+                      {/* ✅ Label on top right */}
+                      {elm.label_name && (
+                        <div
+                          style={{ backgroundColor: elm.label_color, zIndex: 1 }}
+                          className="product-label text-uppercase text-white top-0 left-auto right-0 mt-2 mx-2"
+                        >
+                          {elm.label_name}
+                        </div>
+                      )}
+
+                      {/* ✅ Discount or Stock Label */}
+                      {elm.product_qty <= 0 ? (
+                        <div
+                          style={{ backgroundColor: "#dc3545", zIndex: 1 }}
+                          className="product-label text-uppercase text-white top-0 left-0 mt-2 mx-2"
+                        >
+                          Out Of Stock
+                        </div>
+                      ) : (
+                        isDiscountActive && (
+                          <div
+                            style={{ backgroundColor: "#198754", zIndex: 1 }}
+                            className="product-label text-uppercase text-white top-0 left-0 mt-2 mx-2"
+                          >
+                            Sale {elm.discount.value}%
+                          </div>
+                        )
+                      )}
+                    </>
                   )}
 
                   {/* ✅ Add to Cart Button */}
@@ -197,7 +282,15 @@ function DiscountGrid({ title, onlyDiscounted = false }) {
 
                 {/* ✅ Product Info */}
                 <div className="pc__info position-relative">
-                  <p className="pc__category">{t(elm.category_name)}</p>
+                  {isQaTheme ? (
+                    <div className="pc__category-wrap">
+                      <span className="pc__category-line pc__category-line--left" aria-hidden="true" />
+                      <p className="pc__category">{t(elm.category_name)}</p>
+                      <span className="pc__category-line pc__category-line--right" aria-hidden="true" />
+                    </div>
+                  ) : (
+                    <p className="pc__category">{t(elm.category_name)}</p>
+                  )}
                   <h6 className="pc__title">
                     <Link
                       href={`/${locale}/shop/${removeSpecialCharactersAndAmp(

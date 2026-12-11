@@ -21,6 +21,7 @@ import CollapsibleDescription from "@/components/shoplist/CollapsibleDescription
 // };
 
 async function getCategorySubCategory(categoryName, subCategoryName) {
+  const origin = process.env.NEXT_PUBLIC_DEFAULT_ORIGIN || "https://qa.ahmedalmaghribi.com";
   const catSlug = categoryName.toLowerCase();
   const subSlug = subCategoryName.toLowerCase();
   // console.log(`${process.env.NEXT_PUBLIC_API_URL}api/products?category=${categoryName.split("-").join(" ").toUpperCase()}&subCategory=${subCategoryName.split("-").join(" ").toUpperCase()}`);
@@ -28,6 +29,7 @@ async function getCategorySubCategory(categoryName, subCategoryName) {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
+      'Origin': origin,
     },
     body: JSON.stringify({
       category: categoryName.split("-").join(" ").toUpperCase(),
@@ -56,12 +58,14 @@ async function getProductCategorySEO(categoryName, subCategoryName) {
   //     product: product.split("-").join(" ").toUpperCase(),
   //   })
   // });
+  const origin = process.env.NEXT_PUBLIC_DEFAULT_ORIGIN || "https://qa.ahmedalmaghribi.com";
   const response = await fetch(
       `${process.env.NEXT_PUBLIC_API_URL}api/productCategorySEO`,
       {
           method: "POST",
           headers: {
               "Content-Type": "application/json",
+              "Origin": origin,
           },
           body: JSON.stringify({
               category: categoryName.split("-").join(" ").toUpperCase(),

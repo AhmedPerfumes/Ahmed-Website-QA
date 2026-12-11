@@ -27,10 +27,12 @@ async function getproduct(categoryName, subCategoryName, product) {
   //     product: product.split("-").join(" ").toUpperCase(),
   //   })
   // });
+  const origin = process.env.NEXT_PUBLIC_DEFAULT_ORIGIN || "https://qa.ahmedalmaghribi.com";
   const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}api/products`, {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
+      'Origin': origin,
     },
     body: JSON.stringify({
       category: categoryName.split("-").join(" ").toUpperCase(),

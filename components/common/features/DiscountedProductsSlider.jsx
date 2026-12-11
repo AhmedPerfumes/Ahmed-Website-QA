@@ -6,9 +6,15 @@ import { Swiper, SwiperSlide } from "swiper/react";
 import Image from "next/image";
 import he from "he";
 import Pagination1 from "../Pagination1";
-import { useLocale } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { useMenu } from "@/context/MenuContext";
 import Link from "next/link";
+import { useQaTheme } from "@/utils/qaTheme";
+import {
+  QaRibbonTopRight,
+  QaRibbonBottomLeft,
+  QaSkylineBackdrop,
+} from "@/components/common/QaThemeDecor";
 
 export default function DiscountedProductsSlider({
   title,
@@ -16,6 +22,8 @@ export default function DiscountedProductsSlider({
 }) {
   const { isLoading: isMenuLoading, error: isMenuError, currency } = useMenu();
   const locale = useLocale();
+  const t = useTranslations();
+  const isQaTheme = useQaTheme();
   const {
     toggleWishlist,
     isAddedtoWishlist,
@@ -184,9 +192,16 @@ export default function DiscountedProductsSlider({
         }}
       >
         {filteredProducts.map((elm, i) => (
-          <SwiperSlide key={i} className="swiper-slide product-card">
+          <SwiperSlide key={i} className={`swiper-slide product-card${isQaTheme ? " product-card--qa-theme" : ""}`}>
+            {isQaTheme && (
+              <>
+                <QaRibbonTopRight />
+                <QaRibbonBottomLeft />
+                <QaSkylineBackdrop />
+              </>
+            )}
             <div className="pc__img-wrapper">
-            <Link href={`/${locale}/shop/${removeSpecialCharactersAndAmp(elm.category_name).split(' ').join('-').toLowerCase()}/${isSubcategory(elm.category_name.split(' ').join('-').toLowerCase(), elm.subcategory)}/${removeSpecialCharactersAndAmp(elm.product_name).split(' ').join('-').toLowerCase()}`}>
+            <Link className="pc__img-link" href={`/${locale}/shop/${removeSpecialCharactersAndAmp(elm.category_name).split(' ').join('-').toLowerCase()}/${isSubcategory(elm.category_name.split(' ').join('-').toLowerCase(), elm.subcategory)}/${removeSpecialCharactersAndAmp(elm.product_name).split(' ').join('-').toLowerCase()}`}>
                 {JSON.parse(elm.images)[0] && (
                   <Image
                     loading="lazy"
@@ -209,20 +224,56 @@ export default function DiscountedProductsSlider({
                 )}
               </Link>
 
-              {elm?.label_name && (
-                <div style={{ backgroundColor: elm.label_color }} className="product-label text-white right-0 top-0 left-auto mt-2 mx-2">
-                  {elm.label_name}
+              {isQaTheme ? (
+                <div className="pc__labels-stack">
+                  {elm?.label_name && (
+                    <div
+                      style={{ backgroundColor: elm.label_color }}
+                      className="product-label text-uppercase text-white"
+                    >
+                      {elm.label_name}
+                    </div>
+                  )}
+                  {elm.product_qty <= 0 ? (
+                    <div className="product-label text-uppercase text-white label--out-of-stock">
+                      Out Of Stock
+                    </div>
+                  ) : (
+                    elm.discount && (
+                      <div className="product-label text-uppercase text-white label--sale">
+                        Sale {elm.discount.value}%
+                      </div>
+                    )
+                  )}
                 </div>
-              )}
-
-              {elm.product_qty <= 0 ? (
-                <div className="product-label text-uppercase text-white top-0 left-0 mt-2 mx-2" style={{ backgroundColor: "#dc3545" }}>
-                  Out Of Stock
-                </div>
-              ) : elm.discount && (
-                <div className="product-label text-uppercase text-white top-0 left-0 mt-2 mx-2" style={{ backgroundColor: "#198754" }}>
-                  Sale {elm.discount.value}%
-                </div>
+              ) : (
+                <>
+                  {elm?.label_name && (
+                    <div
+                      style={{ backgroundColor: elm.label_color }}
+                      className="product-label text-white right-0 top-0 left-auto mt-2 mx-2"
+                    >
+                      {elm.label_name}
+                    </div>
+                  )}
+                  {elm.product_qty <= 0 ? (
+                    <div
+                      className="product-label text-uppercase text-white top-0 left-0 mt-2 mx-2"
+                      style={{ backgroundColor: "#dc3545" }}
+                    >
+                      Out Of Stock
+                    </div>
+                  ) : (
+                    elm.discount && (
+                      <div
+                        className="product-label text-uppercase text-white top-0 left-0 mt-2 mx-2"
+                        style={{ backgroundColor: "#198754" }}
+                      >
+                        Sale {elm.discount.value}%
+                      </div>
+                    )
+                  )}
+                </>
               )}
 
               {elm.product_qty > 0 && (
@@ -251,6 +302,13 @@ export default function DiscountedProductsSlider({
             </div>
 
             <div className="pc__info position-relative">
+              {isQaTheme && elm?.category_name && (
+                <div className="pc__category-wrap">
+                  <span className="pc__category-line pc__category-line--left" aria-hidden="true" />
+                  <p className="pc__category">{t(elm.category_name)}</p>
+                  <span className="pc__category-line pc__category-line--right" aria-hidden="true" />
+                </div>
+              )}
               <h6 className="pc__title">
               <Link href={`/${locale}/shop/${removeSpecialCharactersAndAmp(elm.category_name).split(' ').join('-').toLowerCase()}/${isSubcategory(elm.category_name.split(' ').join('-').toLowerCase(), elm.subcategory)}/${removeSpecialCharactersAndAmp(elm.product_name).split(' ').join('-').toLowerCase()}`}>
                   {elm?.product_name && he.decode(elm.product_name)}

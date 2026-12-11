@@ -3,18 +3,23 @@ import { useContextElement } from "@/context/Context";
 import Link from "next/link";
 import React, { useEffect, useState } from "react";
 import { useLocale } from "next-intl";
+import { useQaTheme } from "@/utils/qaTheme";
 
 export default function MobileFooter1() {
     const locale = useLocale();
     const [showFooter, setShowFooter] = useState(false);
-    const { wishList, cartProducts } = useContextElement();
+    const { cartProducts } = useContextElement();
+    const isQaTheme = useQaTheme();
+
     useEffect(() => {
         setShowFooter(true);
     }, []);
 
     return (
         <footer
-            className={`footer-mobile container w-100 px-5 d-md-none bg-body ${
+            className={`footer-mobile container w-100 px-5 d-md-none ${
+                isQaTheme ? "footer-mobile--qa-theme" : "bg-body"
+            } ${
                 showFooter ? "position-fixed footer-mobile_initialized" : ""
             }`}
         >
@@ -37,7 +42,6 @@ export default function MobileFooter1() {
                         <span>Home</span>
                     </a>
                 </div>
-                {/* <!-- /.col-3 --> */}
 
                 <div className="col-4">
                     <Link
@@ -57,7 +61,6 @@ export default function MobileFooter1() {
                         <span>Shop</span>
                     </Link>
                 </div>
-                {/* <!-- /.col-3 --> */}
 
                 <div className="col-4">
                     <Link
@@ -82,9 +85,7 @@ export default function MobileFooter1() {
                         <span>Cart</span>
                     </Link>
                 </div>
-                {/* <!-- /.col-3 --> */}
             </div>
-            {/* <!-- /.row --> */}
         </footer>
     );
 }

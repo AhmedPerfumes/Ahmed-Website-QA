@@ -8,11 +8,18 @@ import Image from "next/image";
 import he from 'he';
 import { useLocale, useTranslations } from "next-intl";
 import { useMenu } from '@/context/MenuContext';
+import { useQaTheme } from "@/utils/qaTheme";
+import {
+  QaRibbonTopRight,
+  QaRibbonBottomLeft,
+  QaSkylineBackdrop,
+} from "@/components/common/QaThemeDecor";
 
 export default function RelatedSlider({ relatedProds }) {
   const { isLoading: isMenuLoading, error: isMenuError, currency } = useMenu();
   const locale = useLocale();
   const t = useTranslations();
+  const isQaTheme = useQaTheme();
   const { toggleWishlist, isAddedtoWishlist } = useContextElement();
   const { setQuickViewItem } = useContextElement();
   const { addProductToCart, isAddedToCartProducts } = useContextElement();
@@ -151,9 +158,16 @@ export default function RelatedSlider({ relatedProds }) {
           data-settings=""
         >
           {relatedProds && relatedProds.map((elm, i) => (
-            <SwiperSlide key={i} className="swiper-slide product-card">
+            <SwiperSlide key={i} className={`swiper-slide product-card${isQaTheme ? " product-card--qa-theme" : ""}`}>
+              {isQaTheme && (
+                <>
+                  <QaRibbonTopRight />
+                  <QaRibbonBottomLeft />
+                  <QaSkylineBackdrop />
+                </>
+              )}
               <div className="pc__img-wrapper">
-                <Link href={`/${locale}/shop/${removeSpecialCharactersAndAmp(elm.category_name).split(' ').join('-').toLowerCase()}/${isSubcategory(elm.category_name.split(' ').join('-').toLowerCase(), elm.subcategory)}/${removeSpecialCharactersAndAmp(elm.product_name).split(' ').join('-').toLowerCase()}`}>
+                <Link className="pc__img-link" href={`/${locale}/shop/${removeSpecialCharactersAndAmp(elm.category_name).split(' ').join('-').toLowerCase()}/${isSubcategory(elm.category_name.split(' ').join('-').toLowerCase(), elm.subcategory)}/${removeSpecialCharactersAndAmp(elm.product_name).split(' ').join('-').toLowerCase()}`}>
                   {elm?.images &&
                     // JSON.parse(elm.images).map((image, ind) => (
                     <>
@@ -180,21 +194,56 @@ export default function RelatedSlider({ relatedProds }) {
                     // ))
                   }
                 </Link>
-                {elm?.label_name && (
-                  <div style={{ backgroundColor: elm.label_color }} className="product-label text-uppercase text-white top-0 right-0 left-auto mt-2 mx-2">
-                    {elm?.label_name}
-                  </div>
-                )}
-                {elm.product_qty <= 0 ? (
-                  <div style={{ backgroundColor: '#dc3545' }} className="product-label text-uppercase text-white top-0 left-0 mt-2 mx-2">
-                    Out Of Stock
+                {isQaTheme ? (
+                  <div className="pc__labels-stack">
+                    {elm?.label_name && (
+                      <div
+                        style={{ backgroundColor: elm.label_color }}
+                        className="product-label text-uppercase text-white"
+                      >
+                        {elm?.label_name}
+                      </div>
+                    )}
+                    {elm.product_qty <= 0 ? (
+                      <div className="product-label text-uppercase text-white label--out-of-stock">
+                        Out Of Stock
+                      </div>
+                    ) : (
+                      elm.discount && (
+                        <div className="product-label text-uppercase text-white label--sale">
+                          {elm.discount.discount_type === "percent" ? `Sale ${elm.discount.value}%` : "Sale"}
+                        </div>
+                      )
+                    )}
                   </div>
                 ) : (
-                  elm.discount && (
-                    <div style={{ backgroundColor: '#198754' }} className="product-label text-uppercase text-white top-0 left-0 mt-2 mx-2">
-                      {elm.discount.discount_type === "percent" ? `Sale ${elm.discount.value}%` : "Sale"}
-                    </div>
-                  )
+                  <>
+                    {elm?.label_name && (
+                      <div
+                        style={{ backgroundColor: elm.label_color }}
+                        className="product-label text-uppercase text-white top-0 right-0 left-auto mt-2 mx-2"
+                      >
+                        {elm?.label_name}
+                      </div>
+                    )}
+                    {elm.product_qty <= 0 ? (
+                      <div
+                        style={{ backgroundColor: '#dc3545' }}
+                        className="product-label text-uppercase text-white top-0 left-0 mt-2 mx-2"
+                      >
+                        Out Of Stock
+                      </div>
+                    ) : (
+                      elm.discount && (
+                        <div
+                          style={{ backgroundColor: '#198754' }}
+                          className="product-label text-uppercase text-white top-0 left-0 mt-2 mx-2"
+                        >
+                          {elm.discount.discount_type === "percent" ? `Sale ${elm.discount.value}%` : "Sale"}
+                        </div>
+                      )
+                    )}
+                  </>
                 )}
                 {
                   isAddedToCartProducts(elm?.product_id) ?
@@ -214,7 +263,15 @@ export default function RelatedSlider({ relatedProds }) {
               </div>
 
               <div className="pc__info position-relative">
-                <p className="pc__category">{elm.category_name}</p>
+                {isQaTheme && elm?.category_name ? (
+                  <div className="pc__category-wrap">
+                    <span className="pc__category-line pc__category-line--left" aria-hidden="true" />
+                    <p className="pc__category">{t(elm.category_name)}</p>
+                    <span className="pc__category-line pc__category-line--right" aria-hidden="true" />
+                  </div>
+                ) : (
+                  <p className="pc__category">{elm.category_name}</p>
+                )}
                 <h6 className="pc__title">
                   <Link href={`/${locale}/shop/${removeSpecialCharactersAndAmp(elm.category_name).split(' ').join('-').toLowerCase()}/${isSubcategory(elm.category_name.split(' ').join('-').toLowerCase(), elm.subcategory)}/${removeSpecialCharactersAndAmp(elm.product_name).split(' ').join('-').toLowerCase()}`}>{locale === 'ar' ? (elm?.product_name_ar ? he.decode(elm.product_name_ar) : (elm?.product_name ? t(elm.product_name) : '')) : (elm?.product_name ? he.decode(elm.product_name) : '')}</Link>
                 </h6>

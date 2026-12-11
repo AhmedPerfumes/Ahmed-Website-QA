@@ -1,0 +1,1188 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   QATAR NATIONAL DAY HEADER, MEGA-MENU & MOBILE DRAWER REDESIGN
+   (Scoped strictly to --qa-theme / .qa-* classes, active via NEXT_PUBLIC_QA_THEME_*)
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+@keyframes qa-marquee-ltr {
+    0% {
+        transform: translateX(0);
+    }
+    100% {
+        transform: translateX(-50%);
+    }
+}
+
+@keyframes qa-marquee-rtl {
+    0% {
+        transform: translateX(-50%);
+    }
+    100% {
+        transform: translateX(0);
+    }
+}
+
+@keyframes qa-mobile-marquee-ltr {
+    from {
+        transform: translateX(0);
+    }
+    to {
+        transform: translateX(-66.666%);
+    }
+}
+
+.header--qa-theme {
+    background-color: #fdfaf3 !important;
+    z-index: 1040;
+}
+
+/* Shared canvas wrapping Top Greeting Bar + Middle Skyline/Logo/Tools Row */
+.header--qa-theme .qa-header-canvas {
+    position: relative;
+    background: radial-gradient(
+        ellipse 48% 85% at 50% 60%,
+        #ffffff 0%,
+        #fdfaf2 48%,
+        #f7efe0 100%
+    );
+    overflow: visible;
+}
+
+/* 3D Billowing Silk State of Qatar Flag spanning Top Bar + Middle Row */
+.header--qa-theme .qa-header-flag-bg {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 44%;
+    max-width: none;
+    height: 100%;
+    object-fit: fill;
+    object-position: right top;
+    pointer-events: none;
+    user-select: none;
+    z-index: 2;
+}
+
+[dir="rtl"] .header--qa-theme .qa-header-flag-bg {
+    right: auto;
+    left: 0;
+    transform: scaleX(-1);
+}
+
+/* Row 1: Warm Pearl-Ivory Top Bar with Dynamic Marquee */
+.header--qa-theme .qa-top-bar {
+    position: relative;
+    height: 38px;
+    background: transparent;
+    z-index: 3;
+}
+
+/* Champagne-gold hairline divider beneath Top Bar */
+.header--qa-theme .qa-top-bar::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 1px;
+    background: linear-gradient(
+        90deg,
+        rgba(197, 155, 39, 0.35) 0%,
+        rgba(208, 168, 60, 0.85) 38%,
+        rgba(226, 194, 102, 0.95) 50%,
+        rgba(197, 155, 39, 0.55) 75%,
+        rgba(197, 155, 39, 0.2) 100%
+    );
+    pointer-events: none;
+}
+
+.header--qa-theme .qa-top-bar__flag-badge {
+    position: relative;
+    z-index: 4;
+}
+
+.header--qa-theme .qa-marquee-container {
+    position: relative;
+    z-index: 4;
+    overflow: hidden;
+    white-space: nowrap;
+    width: 56%;
+    height: 100%;
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 3%, #000 94%, transparent 100%);
+    mask-image: linear-gradient(to right, transparent 0%, #000 3%, #000 94%, transparent 100%);
+}
+
+.header--qa-theme .qa-marquee-track {
+    display: flex;
+    align-items: center;
+    width: max-content;
+    height: 100%;
+    will-change: transform;
+    font-family: var(--font-heading, Georgia, "Times New Roman", serif);
+}
+
+.header--qa-theme .qa-marquee-track:hover {
+    animation-play-state: paused;
+}
+
+.header--qa-theme .qa-marquee-link {
+    font-size: 13px;
+    font-weight: 500;
+    color: #1f1a14 !important;
+    letter-spacing: 0.02em;
+    transition: color 0.25s ease;
+}
+
+.header--qa-theme .qa-marquee-link:hover {
+    color: #8a1538 !important;
+}
+
+.header--qa-theme .qa-marquee-link--highlight {
+    color: #8a1538 !important;
+    font-weight: 600;
+}
+
+.header--qa-theme .qa-top-bar__sep {
+    color: rgba(166, 123, 48, 0.55);
+    font-weight: 300;
+    margin: 0 2px;
+}
+
+/* Search Popup z-index above canvas artwork */
+.header--qa-theme .hover-container .search-popup {
+    z-index: 1050;
+}
+
+/* Row 2: Main Header Banner with Panoramic Doha / Qatar Skyline & Palms */
+.header--qa-theme .header-middle {
+    position: relative;
+    background: transparent !important;
+    border-bottom: 1px solid rgba(198, 165, 92, 0.28);
+}
+
+.header--qa-theme .qa-header-skyline-bg {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    height: 100%;
+    width: auto;
+    max-width: 46%;
+    object-fit: contain;
+    object-position: left bottom;
+    pointer-events: none;
+    user-select: none;
+    z-index: 1;
+}
+
+[dir="rtl"] .header--qa-theme .qa-header-skyline-bg {
+    left: auto;
+    right: 0;
+    transform: scaleX(-1);
+}
+
+.header--qa-theme .qa-middle-inner {
+    min-height: 118px;
+    padding-top: 0.65rem !important;
+    padding-bottom: 0.65rem !important;
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+    z-index: 4;
+}
+
+/* Left Currency & Language Selectors */
+.header--qa-theme .heeader-top__right {
+    position: relative;
+    z-index: 4;
+    display: flex;
+    align-items: center;
+    gap: 0.65rem !important;
+}
+
+.header--qa-theme .heeader-top__right .form-select,
+.header--qa-theme .heeader-top__right select[name="store-language"],
+.header--qa-theme .heeader-top__right select[name="store-currency"] {
+    color: #1e1914 !important;
+    font-weight: 600 !important;
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    width: auto !important;
+    height: auto !important;
+    padding: 4px 22px 4px 4px !important;
+    border: none !important;
+    box-shadow: none !important;
+    background-color: transparent !important;
+    text-shadow: 0 1px 8px rgba(253, 250, 242, 0.95);
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%231e1914' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e") !important;
+    background-repeat: no-repeat !important;
+    background-position: right 2px center !important;
+    background-size: 11px 9px !important;
+    cursor: pointer;
+}
+
+[dir="rtl"] .header--qa-theme .heeader-top__right .form-select {
+    padding: 4px 4px 4px 22px !important;
+    background-position: left 2px center !important;
+}
+
+.header--qa-theme .qa-select-divider {
+    display: inline-block;
+    width: 1px;
+    height: 14px;
+    background-color: rgba(130, 102, 52, 0.42);
+    flex-shrink: 0;
+}
+
+/* Center Gold Emblem Logo */
+.header--qa-theme .header-middle .logo {
+    position: relative;
+    z-index: 4;
+}
+
+.header--qa-theme .header-middle .logo::before {
+    content: "";
+    position: absolute;
+    inset: -16px -36px;
+    background: radial-gradient(
+        circle,
+        rgba(255, 253, 248, 0.92) 0%,
+        rgba(253, 250, 242, 0.55) 55%,
+        transparent 100%
+    );
+    z-index: -1;
+    pointer-events: none;
+}
+
+.header--qa-theme .header-desk_type_8 .logo a img,
+.header--qa-theme .header-desk_type_8 .logo img,
+.header--qa-theme .header-middle .logo img {
+    width: 112px !important;
+    height: 112px !important;
+    max-width: 112px;
+    max-height: 112px;
+    object-fit: contain;
+    filter: drop-shadow(0 2px 8px rgba(187, 140, 28, 0.14));
+}
+
+/* Luxury Perfumery Header Tools — Pearl-Ivory Glass & Brushed Champagne-Gold */
+.header--qa-theme .header-tools {
+    position: relative;
+    z-index: 5;
+    gap: 0.55rem !important;
+    margin-right: 0 !important;
+}
+
+.header--qa-theme .qa-search-pill {
+    padding: 0 !important;
+    border: none !important;
+    background: transparent !important;
+    margin-right: 0.35rem !important;
+    margin-left: 0 !important;
+}
+
+[dir="rtl"] .header--qa-theme .qa-search-pill {
+    margin-right: 0 !important;
+    margin-left: 0.35rem !important;
+}
+
+.header--qa-theme .qa-search-pill form {
+    width: 225px;
+    position: relative;
+    margin: 0 !important;
+}
+
+.header--qa-theme .qa-search-pill .header-search__input {
+    height: 38px !important;
+    width: 100% !important;
+    border: 1px solid rgba(197, 155, 39, 0.62) !important;
+    border-radius: 999px !important;
+    padding: 0 40px 0 18px !important;
+    background: linear-gradient(
+        135deg,
+        rgba(255, 254, 251, 0.92) 0%,
+        rgba(250, 244, 232, 0.86) 100%
+    ) !important;
+    -webkit-backdrop-filter: blur(12px) saturate(150%);
+    backdrop-filter: blur(12px) saturate(150%);
+    color: #241c12 !important;
+    font-size: 12px !important;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    box-shadow:
+        0 4px 16px rgba(24, 18, 8, 0.11),
+        inset 0 1px 0 rgba(255, 255, 255, 0.95) !important;
+    transition: border-color 0.28s ease, box-shadow 0.28s ease, background 0.28s ease;
+}
+
+[dir="rtl"] .header--qa-theme .qa-search-pill .header-search__input {
+    padding: 0 18px 0 40px !important;
+}
+
+.header--qa-theme .qa-search-pill .header-search__input::placeholder {
+    color: #5c4d38 !important;
+    font-size: 10.5px !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.14em !important;
+    text-transform: uppercase;
+    opacity: 0.9;
+}
+
+.header--qa-theme .qa-search-pill .qa-search-icon {
+    position: absolute;
+    top: 50%;
+    right: 14px;
+    transform: translateY(-50%);
+    color: #8f6b1c !important;
+    pointer-events: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+[dir="rtl"] .header--qa-theme .qa-search-pill .qa-search-icon {
+    right: auto;
+    left: 14px;
+}
+
+.header--qa-theme .qa-search-pill .qa-search-icon svg {
+    color: #8f6b1c !important;
+    width: 16px;
+    height: 16px;
+}
+
+.header--qa-theme .qa-search-pill .header-search__input:hover,
+.header--qa-theme .qa-search-pill .header-search__input:focus,
+.header--qa-theme .qa-search-pill .header-search__input:active {
+    border-color: #c59b27 !important;
+    background: linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.97) 0%,
+        rgba(253, 249, 240, 0.94) 100%
+    ) !important;
+    box-shadow:
+        0 6px 20px rgba(184, 137, 30, 0.20),
+        inset 0 1px 0 #ffffff !important;
+}
+
+.header--qa-theme .header-middle .header-tools__item {
+    width: 38px;
+    height: 38px;
+    padding: 0 !important;
+    margin: 0 !important;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    overflow: visible;
+    background: linear-gradient(
+        135deg,
+        rgba(255, 254, 251, 0.92) 0%,
+        rgba(250, 244, 232, 0.86) 100%
+    );
+    -webkit-backdrop-filter: blur(12px) saturate(150%);
+    backdrop-filter: blur(12px) saturate(150%);
+    border: 1px solid rgba(197, 155, 39, 0.62);
+    box-shadow:
+        0 4px 14px rgba(24, 18, 8, 0.11),
+        inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    color: #241c12;
+    transition:
+        transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+        background 0.25s ease,
+        border-color 0.25s ease,
+        box-shadow 0.25s ease,
+        color 0.25s ease;
+}
+
+.header--qa-theme .header-middle .header-tools__item .account-icon-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    color: inherit;
+}
+
+.header--qa-theme .header-middle .header-tools__item > svg,
+.header--qa-theme .header-middle .header-tools__item .account-icon-link svg {
+    color: #241c12;
+    width: 17px;
+    height: 17px;
+    stroke-width: 1.55;
+    filter: none;
+    transition: color 0.25s ease;
+}
+
+.header--qa-theme .header-middle .header-tools__item:hover {
+    transform: translateY(-1.5px);
+    background: linear-gradient(135deg, #ffffff 0%, #fcf7eb 100%);
+    border-color: #c59b27;
+    box-shadow:
+        0 7px 18px rgba(184, 137, 30, 0.24),
+        inset 0 1px 0 #ffffff;
+    color: #a67b1e;
+}
+
+.header--qa-theme .header-middle .header-tools__item:hover > svg,
+.header--qa-theme .header-middle .header-tools__item:hover .account-icon-link svg {
+    color: #a67b1e;
+}
+
+.header--qa-theme .header-middle .header-tools__cart .cart-amount {
+    top: -4px !important;
+    right: -4px !important;
+    left: auto !important;
+    min-width: 18px;
+    width: auto;
+    height: 18px;
+    padding: 0 4px;
+    line-height: 15px;
+    font-size: 10px;
+    font-weight: 700;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #8a1538 0%, #5e0b24 100%) !important;
+    color: #ffffff !important;
+    border: 1.5px solid #fffdf8;
+    box-shadow: 0 2px 6px rgba(94, 11, 36, 0.38);
+}
+
+[dir="rtl"] .header--qa-theme .header-middle .header-tools__cart .cart-amount {
+    right: auto !important;
+    left: -4px !important;
+}
+
+/* Row 3: Bottom Category Bar with Vertical Gold Pipe Separators & Gold Bottom Border */
+.header-bottom--qa-theme {
+    background-color: #fffefb !important;
+    border-top: 1px solid rgba(198, 165, 92, 0.25);
+    border-bottom: 2px solid #c59b27 !important;
+}
+
+.header-bottom--qa-theme .navigation__list {
+    align-items: center;
+    justify-content: center;
+    flex-wrap: nowrap;
+}
+
+.header-bottom--qa-theme .navigation__list > li.navigation__item {
+    margin: 0 !important;
+}
+
+.header-bottom--qa-theme .navigation__list > li > a,
+.header-bottom--qa-theme .navigation__list > li > .navigation__link {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    color: #1f1b16;
+    font-weight: 600;
+    font-size: 12.5px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    padding: 12px clamp(18px, 1.65vw, 28px) !important;
+    transition: color 0.25s ease;
+}
+
+/* Suppress default bottom underline inside themed bar */
+.header-bottom--qa-theme .navigation__list > li > .navigation__link::after {
+    display: none !important;
+}
+
+/* Keep li.navigation__item position: static so .mega-menu keeps full-width layout */
+.header-bottom--qa-theme .navigation__list > li + li > a::before,
+.header-bottom--qa-theme .navigation__list > li + li > .navigation__link::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 1px;
+    height: 13px;
+    background-color: rgba(197, 155, 39, 0.65);
+    pointer-events: none;
+}
+
+[dir="rtl"] .header-bottom--qa-theme .navigation__list > li + li > a::before,
+[dir="rtl"] .header-bottom--qa-theme .navigation__list > li + li > .navigation__link::before {
+    left: auto;
+    right: 0;
+}
+
+.header-bottom--qa-theme .navigation__list > li > a:hover,
+.header-bottom--qa-theme .navigation__list > li.active > a,
+.header-bottom--qa-theme .navigation__list > li > .navigation__link.menu-active {
+    color: #b8891e;
+}
+
+/* Responsive scaling for laptops on Qatar Header */
+@media (max-width: 1440px) {
+    .header--qa-theme .qa-middle-inner {
+        min-height: 102px;
+    }
+
+    .header--qa-theme .header-desk_type_8 .logo a img,
+    .header--qa-theme .header-desk_type_8 .logo img,
+    .header--qa-theme .header-middle .logo img {
+        width: 94px !important;
+        height: 94px !important;
+        max-width: 94px;
+        max-height: 94px;
+    }
+
+    .header--qa-theme .qa-search-pill form {
+        width: 195px;
+    }
+
+    .header--qa-theme .qa-search-pill .header-search__input {
+        height: 35px !important;
+    }
+
+    .header--qa-theme .header-middle .header-tools__item {
+        width: 35px;
+        height: 35px;
+    }
+
+    .header-bottom--qa-theme .navigation__list > li > a,
+    .header-bottom--qa-theme .navigation__list > li > .navigation__link {
+        padding: 11px clamp(14px, 1.35vw, 20px) !important;
+        font-size: 12px;
+        letter-spacing: 0.05em;
+    }
+}
+
+@media (max-width: 1280px) {
+    .header--qa-theme .qa-middle-inner {
+        min-height: 92px;
+    }
+
+    .header--qa-theme .header-desk_type_8 .logo a img,
+    .header--qa-theme .header-desk_type_8 .logo img,
+    .header--qa-theme .header-middle .logo img {
+        width: 82px !important;
+        height: 82px !important;
+        max-width: 82px;
+        max-height: 82px;
+    }
+
+    .header--qa-theme .qa-search-pill form {
+        width: 168px;
+    }
+
+    .header--qa-theme .qa-search-pill .header-search__input {
+        height: 33px !important;
+        padding: 0 34px 0 14px !important;
+    }
+
+    .header--qa-theme .header-middle .header-tools__item {
+        width: 33px;
+        height: 33px;
+    }
+
+    .header--qa-theme .header-middle .header-tools__item > svg,
+    .header--qa-theme .header-middle .header-tools__item .account-icon-link svg {
+        width: 15.5px;
+        height: 15.5px;
+    }
+
+    .header-bottom--qa-theme .navigation__list > li > a,
+    .header-bottom--qa-theme .navigation__list > li > .navigation__link {
+        padding: 10px clamp(10px, 1.1vw, 15px) !important;
+        font-size: 11px;
+        letter-spacing: 0.03em;
+    }
+}
+
+@media (max-width: 1120px) {
+    .header-bottom--qa-theme .navigation__list > li > a,
+    .header-bottom--qa-theme .navigation__list > li > .navigation__link {
+        padding: 9px 8px !important;
+        font-size: 10.5px;
+        letter-spacing: 0.02em;
+    }
+}
+
+
+/* ─── Qatar National Day Mega-Menu Redesign (mapped to useQaTheme env timer) ─── */
+.header-bottom--qa-theme .mega-menu,
+.mega-menu--qa-theme {
+    position: absolute;
+    overflow: hidden;
+    background: radial-gradient(
+        ellipse 68% 92% at 46% 38%,
+        #fffefb 0%,
+        #fdfaf1 54%,
+        #f6eedc 100%
+    ) !important;
+    border-top: 1px solid rgba(197, 155, 39, 0.32) !important;
+    border-bottom: 2px solid #c59b27 !important;
+    box-shadow:
+        0 22px 48px rgba(28, 20, 8, 0.16),
+        inset 0 1px 0 rgba(255, 255, 255, 0.92);
+}
+
+.mega-menu--qa-theme .qa-mega-decor {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    user-select: none;
+    z-index: 0;
+    overflow: hidden;
+}
+
+.mega-menu--qa-theme .qa-mega-decor__skyline {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    height: 92%;
+    width: auto;
+    max-width: 42%;
+    object-fit: contain;
+    object-position: left bottom;
+    opacity: 0.48;
+}
+
+[dir="rtl"] .mega-menu--qa-theme .qa-mega-decor__skyline {
+    left: auto;
+    right: 0;
+    transform: scaleX(-1);
+}
+
+.mega-menu--qa-theme .qa-mega-decor__flag {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    height: 92%;
+    width: auto;
+    max-width: 34%;
+    object-fit: contain;
+    object-position: right bottom;
+    opacity: 0.68;
+}
+
+[dir="rtl"] .mega-menu--qa-theme .qa-mega-decor__flag {
+    right: auto;
+    left: 0;
+    transform: scaleX(-1);
+}
+
+.mega-menu--qa-theme .qa-mega-content {
+    position: relative;
+    z-index: 2;
+}
+
+.header-bottom--qa-theme .mega-menu .sub-menu__title,
+.mega-menu--qa-theme .sub-menu__title {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #9e7419 !important;
+    font-size: 11.5px !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.16em !important;
+    padding-bottom: 10px !important;
+    margin-bottom: 14px !important;
+    border-bottom: none !important;
+}
+
+.mega-menu--qa-theme .sub-menu__title::before {
+    content: "";
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    background-color: #8a1538;
+    transform: rotate(45deg);
+    flex-shrink: 0;
+}
+
+.mega-menu--qa-theme .sub-menu__title::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 1px;
+    background: linear-gradient(
+        90deg,
+        rgba(197, 155, 39, 0.78) 0%,
+        rgba(197, 155, 39, 0.25) 68%,
+        transparent 100%
+    );
+}
+
+[dir="rtl"] .mega-menu--qa-theme .sub-menu__title::after {
+    background: linear-gradient(
+        270deg,
+        rgba(197, 155, 39, 0.78) 0%,
+        rgba(197, 155, 39, 0.25) 68%,
+        transparent 100%
+    );
+}
+
+.mega-menu--qa-theme .sub-menu__item {
+    margin-bottom: 4px;
+}
+
+.header-bottom--qa-theme .mega-menu .sub-menu__item .menu-link,
+.mega-menu--qa-theme .sub-menu__item .menu-link {
+    display: inline-flex;
+    align-items: center;
+    padding: 7px 12px !important;
+    border-radius: 6px;
+    color: #241c12 !important;
+    font-size: 12.5px !important;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    transition:
+        color 0.25s ease,
+        background-color 0.25s ease,
+        transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.mega-menu--qa-theme .sub-menu__item .menu-link_us-s::after {
+    display: none !important;
+}
+
+.header-bottom--qa-theme .mega-menu .sub-menu__item .menu-link:hover,
+.mega-menu--qa-theme .sub-menu__item .menu-link:hover,
+.mega-menu--qa-theme .sub-menu__item .menu-link.menu-active {
+    color: #9e7419 !important;
+    background-color: rgba(197, 155, 39, 0.11);
+    transform: translateX(4px);
+}
+
+[dir="rtl"] .header-bottom--qa-theme .mega-menu .sub-menu__item .menu-link:hover,
+[dir="rtl"] .mega-menu--qa-theme .mega-menu .sub-menu__item .menu-link.menu-active,
+[dir="rtl"] .mega-menu--qa-theme .sub-menu__item .menu-link:hover,
+[dir="rtl"] .mega-menu--qa-theme .sub-menu__item .menu-link.menu-active {
+    transform: translateX(-4px);
+}
+
+.mega-menu--qa-theme .mega-menu__media .position-relative {
+    border-radius: 12px !important;
+    border: 1px solid rgba(197, 155, 39, 0.50) !important;
+    background-color: #fdfaf2;
+    overflow: hidden;
+    box-shadow:
+        0 8px 24px rgba(82, 60, 20, 0.11),
+        inset 0 1px 0 rgba(255, 255, 255, 0.85) !important;
+}
+
+.mega-menu--qa-theme .mega-menu__media .position-relative a,
+.mega-menu--qa-theme .mega-menu__img {
+    border-radius: 11px !important;
+}
+
+.mega-menu--qa-theme .mega-menu__media:hover .position-relative {
+    border-color: #c59b27 !important;
+    box-shadow:
+        0 14px 32px rgba(166, 123, 30, 0.22),
+        inset 0 1px 0 #ffffff !important;
+}
+
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   MOBILE HEADER & MOBILE MEGA-MENU NAVIGATION DRAWER (Qatar Theme)
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+.qa-mobile-top-bar {
+    height: 34px;
+    background: linear-gradient(90deg, #fdfaf2 0%, #f8f0df 100%);
+    border-bottom: 1px solid rgba(197, 155, 39, 0.55);
+    padding: 0 12px;
+    font-family: var(--font-heading, Georgia, serif);
+    font-size: 11.5px;
+    color: #241e18;
+}
+
+.qa-mobile-marquee-track {
+    display: flex;
+    width: max-content;
+    height: 100%;
+    align-items: center;
+    will-change: transform;
+    animation: qa-mobile-marquee-ltr 40s linear infinite;
+}
+
+.header-mobile--qa-theme {
+    background: radial-gradient(circle at 50% 50%, #ffffff 0%, #fdfaf2 55%, #f6eedc 100%) !important;
+    border-bottom: 2px solid #c59b27 !important;
+}
+
+.header-mobile--qa-theme .qa-mobile-skyline {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    height: 88%;
+    width: auto;
+    max-width: 58%;
+    object-fit: contain;
+    object-position: left bottom;
+    opacity: 0.58;
+    pointer-events: none;
+}
+
+[dir="rtl"] .header-mobile--qa-theme .qa-mobile-skyline {
+    left: auto;
+    right: 0;
+    transform: scaleX(-1);
+}
+
+.header-mobile--qa-theme .qa-mobile-flag {
+    position: absolute;
+    right: 0;
+    top: 0;
+    height: 100%;
+    width: 44%;
+    object-fit: fill;
+    object-position: right top;
+    opacity: 0.88;
+    pointer-events: none;
+}
+
+[dir="rtl"] .header-mobile--qa-theme .qa-mobile-flag {
+    right: auto;
+    left: 0;
+    transform: scaleX(-1);
+}
+
+/* Circular Pearl-Ivory & Brushed-Gold Medallions for Mobile Nav Toggle & Cart */
+.header-mobile--qa-theme .qa-mobile-icon-btn,
+.header-mobile--qa-theme .mobile-nav-activator {
+    width: 35px;
+    height: 35px;
+    min-width: 35px;
+    min-height: 35px;
+    padding: 0 !important;
+    border-radius: 50%;
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(
+        135deg,
+        rgba(255, 254, 251, 0.94) 0%,
+        rgba(250, 244, 232, 0.88) 100%
+    );
+    -webkit-backdrop-filter: blur(10px) saturate(150%);
+    backdrop-filter: blur(10px) saturate(150%);
+    border: 1px solid rgba(197, 155, 39, 0.65);
+    box-shadow:
+        0 3px 12px rgba(24, 18, 8, 0.14),
+        inset 0 1px 0 rgba(255, 255, 255, 0.96);
+    color: #1e1810 !important;
+    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.header-mobile--qa-theme .qa-mobile-icon-btn svg,
+.header-mobile--qa-theme .mobile-nav-activator svg {
+    color: #1e1810 !important;
+    fill: currentColor;
+}
+
+.header-mobile--qa-theme .mobile-nav-activator .btn-close-lg {
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    background-position: center !important;
+    background-repeat: no-repeat !important;
+    background-size: 13px 13px !important;
+}
+
+.header-mobile--qa-theme .qa-mobile-icon-btn:active,
+.header-mobile--qa-theme .mobile-nav-activator:active {
+    transform: scale(0.94);
+    border-color: #c59b27;
+}
+
+.header-mobile--qa-theme .header-tools__cart .cart-amount {
+    top: -4px !important;
+    right: -5px !important;
+    left: auto !important;
+    min-width: 18px;
+    height: 18px;
+    line-height: 15px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #8a1538 0%, #5e0b24 100%) !important;
+    color: #ffffff !important;
+    font-size: 10px;
+    font-weight: 700;
+    border: 1.5px solid #fffdf8;
+    box-shadow: 0 2px 6px rgba(94, 11, 36, 0.38);
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+}
+
+[dir="rtl"] .header-mobile--qa-theme .header-tools__cart .cart-amount {
+    right: auto !important;
+    left: -5px !important;
+}
+
+/* Mobile Search Input inside Drawer */
+.header-mobile--qa-theme .search-field__input {
+    background: rgba(255, 254, 251, 0.96) !important;
+    border: 1px solid rgba(197, 155, 39, 0.65) !important;
+    border-radius: 999px !important;
+    padding: 0.5rem 2.5rem 0.5rem 1rem !important;
+    color: #241c12 !important;
+    box-shadow: 0 3px 12px rgba(24, 18, 8, 0.08) !important;
+}
+
+/* Mobile Navigation Drawer — Redesigned to Match Qatar Mega-Menu */
+.header-mobile--qa-theme .header-mobile__navigation {
+    background: linear-gradient(
+        180deg,
+        #fffefb 0%,
+        #fdfaf1 54%,
+        #f5ecda 100%
+    ) !important;
+    border-top: none !important;
+    border-bottom: 2px solid #c59b27;
+}
+
+.header-mobile--qa-theme .qa-mobile-nav-decor {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 260px;
+    pointer-events: none;
+    user-select: none;
+    z-index: 0;
+    overflow: hidden;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.mobile-menu-opened .header-mobile--qa-theme .qa-mobile-nav-decor {
+    opacity: 1;
+}
+
+.header-mobile--qa-theme .qa-mobile-nav-decor__left {
+    position: absolute;
+    left: 0;
+    bottom: 52px;
+    width: 62%;
+    max-width: 280px;
+    height: auto;
+    object-fit: contain;
+    object-position: left bottom;
+    opacity: 0.32;
+}
+
+[dir="rtl"] .header-mobile--qa-theme .qa-mobile-nav-decor__left {
+    left: auto;
+    right: 0;
+    transform: scaleX(-1);
+}
+
+.header-mobile--qa-theme .qa-mobile-nav-decor__right {
+    position: absolute;
+    right: 0;
+    bottom: 52px;
+    width: 54%;
+    max-width: 240px;
+    height: auto;
+    object-fit: contain;
+    object-position: right bottom;
+    opacity: 0.52;
+}
+
+[dir="rtl"] .header-mobile--qa-theme .qa-mobile-nav-decor__right {
+    right: auto;
+    left: 0;
+    transform: scaleX(-1);
+}
+
+/* Category Rows & Gold Hairlines */
+.header-mobile--qa-theme .header-mobile__navigation .navigation__item {
+    border-bottom: 1px solid rgba(197, 155, 39, 0.24) !important;
+}
+
+.header-mobile--qa-theme .header-mobile__navigation .navigation__link {
+    color: #221b13;
+    font-weight: 600;
+    font-size: 13px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding-top: 0.55rem;
+    padding-bottom: 0.55rem;
+    transition: color 0.2s ease;
+}
+
+.header-mobile--qa-theme .header-mobile__navigation .navigation__item.is-expanded > div > .navigation__link,
+.header-mobile--qa-theme .header-mobile__navigation .navigation__link.menu-active {
+    color: #9e7419 !important;
+}
+
+/* Circular Pearl-Gold + / − Accordion Button */
+.header-mobile--qa-theme .header-mobile__navigation .toggle-button {
+    width: 28px;
+    height: 28px;
+    padding: 0 !important;
+    border-radius: 50%;
+    border: 1px solid rgba(197, 155, 39, 0.45) !important;
+    background: rgba(255, 254, 250, 0.85) !important;
+    color: #9e7419 !important;
+    font-size: 1.05rem !important;
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.header-mobile--qa-theme .header-mobile__navigation .toggle-button.is-open {
+    background: rgba(197, 155, 39, 0.18) !important;
+    border-color: #c59b27 !important;
+}
+
+/* Expanded Sub-Menu Panel matching Desktop Mega-Menu */
+.header-mobile--qa-theme .qa-mobile-submenu-panel {
+    margin: 2px 0 14px;
+    padding: 12px 14px;
+    border-radius: 10px;
+    background: rgba(255, 253, 248, 0.78);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+    border: 1px solid rgba(197, 155, 39, 0.30);
+    box-shadow: 0 4px 16px rgba(120, 96, 52, 0.06);
+}
+
+.header-mobile--qa-theme .qa-mobile-submenu-heading {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: #9e7419;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    padding-bottom: 8px;
+    margin-bottom: 8px;
+}
+
+.header-mobile--qa-theme .qa-mobile-submenu-heading::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 1px;
+    background: linear-gradient(
+        90deg,
+        rgba(197, 155, 39, 0.72) 0%,
+        rgba(197, 155, 39, 0.2) 70%,
+        transparent 100%
+    );
+}
+
+[dir="rtl"] .header-mobile--qa-theme .qa-mobile-submenu-heading::after {
+    background: linear-gradient(
+        270deg,
+        rgba(197, 155, 39, 0.72) 0%,
+        rgba(197, 155, 39, 0.2) 70%,
+        transparent 100%
+    );
+}
+
+.header-mobile--qa-theme .qa-mobile-submenu-diamond {
+    display: inline-block;
+    width: 5px;
+    height: 5px;
+    background-color: #8a1538;
+    transform: rotate(45deg);
+    flex-shrink: 0;
+}
+
+.header-mobile--qa-theme .qa-mobile-submenu-panel .sub-menu__item {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    margin-bottom: 2px;
+}
+
+.header-mobile--qa-theme .qa-mobile-submenu-panel .menu-link {
+    color: #2c2318 !important;
+    font-weight: 500;
+    font-size: 12px !important;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    padding: 6px 10px !important;
+    border-radius: 6px;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.header-mobile--qa-theme .qa-mobile-submenu-panel .menu-link:active,
+.header-mobile--qa-theme .qa-mobile-submenu-panel .menu-link.menu-active {
+    color: #9e7419 !important;
+    background: rgba(197, 155, 39, 0.12);
+}
+
+.header-mobile--qa-theme .qa-mobile-mega-media {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+    margin-top: 8px;
+}
+
+.header-mobile--qa-theme .qa-mobile-mega-card {
+    display: block;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid rgba(197, 155, 39, 0.48);
+    box-shadow: 0 4px 12px rgba(82, 60, 20, 0.10);
+    background: #fdfaf2;
+}
+
+.header-mobile--qa-theme .qa-mobile-mega-img {
+    display: block;
+    width: 100%;
+    height: 92px;
+    object-fit: cover;
+}
+
+.header-mobile--qa-theme .qa-mobile-nav-footer {
+    border-top: 1px solid rgba(197, 155, 39, 0.28) !important;
+}
+
+.header-mobile--qa-theme .qa-mobile-utility-wrap {
+    border-bottom: 1px solid rgba(197, 155, 39, 0.24) !important;
+}
+
+.header-mobile--qa-theme .qa-mobile-utility-card {
+    background: linear-gradient(
+        135deg,
+        rgba(255, 254, 251, 0.90) 0%,
+        rgba(250, 244, 232, 0.82) 100%
+    ) !important;
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(197, 155, 39, 0.48) !important;
+    border-radius: 8px !important;
+    color: #221b13 !important;
+    box-shadow: 0 3px 10px rgba(82, 60, 20, 0.06);
+}
+
+.header-mobile--qa-theme .qa-mobile-utility-label {
+    color: #9e7419 !important;
+}
+
+.header-mobile--qa-theme .social-links {
+    gap: 10px;
+    padding-top: 6px;
+}
+
+.header-mobile--qa-theme .social-links .footer__social-link {
+    width: 34px;
+    height: 34px;
+    padding: 0 !important;
+    border-radius: 50%;
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 254, 250, 0.88);
+    border: 1px solid rgba(197, 155, 39, 0.48);
+    color: #221b13 !important;
+    box-shadow: 0 2px 8px rgba(82, 60, 20, 0.08);
+}

@@ -9,6 +9,12 @@ import { useLocale, useTranslations } from "next-intl";
 import { useMenu } from "@/context/MenuContext";
 
 import { renderPrice } from "@/utlis/priceRenderer";
+import { useQaTheme } from "@/utils/qaTheme";
+import {
+    QaRibbonTopRight,
+    QaRibbonBottomLeft,
+    QaSkylineBackdrop,
+} from "@/components/common/QaThemeDecor";
 
 export default function ItemFamilySlider({ product, itemFamilyProds }) {
     const {
@@ -17,6 +23,7 @@ export default function ItemFamilySlider({ product, itemFamilyProds }) {
         currency,
     } = useMenu();
     const locale = useLocale();
+    const isQaTheme = useQaTheme();
     const { toggleWishlist, isAddedtoWishlist } = useContextElement();
     const { setQuickViewItem } = useContextElement();
     const { addProductToCart, isAddedToCartProducts } = useContextElement();
@@ -144,10 +151,20 @@ export default function ItemFamilySlider({ product, itemFamilyProds }) {
                         itemFamilyProds.map((elm, i) => (
                             <SwiperSlide
                                 key={i}
-                                className="swiper-slide product-card"
+                                className={`swiper-slide product-card${
+                                    isQaTheme ? " product-card--qa-theme" : ""
+                                }`}
                             >
+                                {isQaTheme && (
+                                    <>
+                                        <QaRibbonTopRight />
+                                        <QaRibbonBottomLeft />
+                                        <QaSkylineBackdrop />
+                                    </>
+                                )}
                                 <div className="pc__img-wrapper">
                                     <Link
+                                        className="pc__img-link"
                                         href={`/${locale}/shop/${removeSpecialCharactersAndAmp(
                                             elm.category_name
                                         )
@@ -192,37 +209,68 @@ export default function ItemFamilySlider({ product, itemFamilyProds }) {
                                                 </>
                                             )}
                                     </Link>
-                                    {elm?.label_name && (
-                                        <div
-                                            style={{
-                                                backgroundColor:
-                                                    elm.label_color,
-                                            }}
-                                            className="product-label text-uppercase text-white top-0 right-0 left-auto mt-2 mx-2"
-                                        >
-                                            {elm?.label_name}
-                                        </div>
-                                    )}
-                                    {elm.product_qty <= 0 ? (
-                                        <div
-                                            style={{
-                                                backgroundColor: "#dc3545",
-                                            }}
-                                            className="product-label text-uppercase text-white top-0 left-0 mt-2 mx-2"
-                                        >
-                                            Out Of Stock
+                                    {isQaTheme ? (
+                                        <div className="pc__labels-stack">
+                                            {elm?.label_name && (
+                                                <div
+                                                    style={{
+                                                        backgroundColor:
+                                                            elm.label_color,
+                                                    }}
+                                                    className="product-label text-uppercase text-white"
+                                                >
+                                                    {elm?.label_name}
+                                                </div>
+                                            )}
+                                            {elm.product_qty <= 0 ? (
+                                                <div className="product-label text-uppercase text-white label--out-of-stock">
+                                                    Out Of Stock
+                                                </div>
+                                            ) : (
+                                                elm.discount && (
+                                                    <div className="product-label text-uppercase text-white label--sale">
+                                                        Sale {elm.discount.value}%
+                                                    </div>
+                                                )
+                                            )}
                                         </div>
                                     ) : (
-                                        elm.discount && (
-                                            <div
-                                                style={{
-                                                    backgroundColor: "#198754",
-                                                }}
-                                                className="product-label text-uppercase text-white top-0 left-0 mt-2 mx-2"
-                                            >
-                                                Sale {elm.discount.value}%
-                                            </div>
-                                        )
+                                        <>
+                                            {elm?.label_name && (
+                                                <div
+                                                    style={{
+                                                        backgroundColor:
+                                                            elm.label_color,
+                                                    }}
+                                                    className="product-label text-uppercase text-white top-0 right-0 left-auto mt-2 mx-2"
+                                                >
+                                                    {elm?.label_name}
+                                                </div>
+                                            )}
+                                            {elm.product_qty <= 0 ? (
+                                                <div
+                                                    style={{
+                                                        backgroundColor:
+                                                            "#dc3545",
+                                                    }}
+                                                    className="product-label text-uppercase text-white top-0 left-0 mt-2 mx-2"
+                                                >
+                                                    Out Of Stock
+                                                </div>
+                                            ) : (
+                                                elm.discount && (
+                                                    <div
+                                                        style={{
+                                                            backgroundColor:
+                                                                "#198754",
+                                                        }}
+                                                        className="product-label text-uppercase text-white top-0 left-0 mt-2 mx-2"
+                                                    >
+                                                        Sale {elm.discount.value}%
+                                                    </div>
+                                                )
+                                            )}
+                                        </>
                                     )}
                                     {isAddedToCartProducts(elm?.product_id)
                                         ? elm.product_qty > 0 && (
@@ -254,9 +302,25 @@ export default function ItemFamilySlider({ product, itemFamilyProds }) {
                                 </div>
 
                                 <div className="pc__info position-relative">
-                                    <p className="pc__category">
-                                        {t(elm.category_name)}
-                                    </p>
+                                    {isQaTheme && elm?.category_name ? (
+                                        <div className="pc__category-wrap">
+                                            <span
+                                                className="pc__category-line pc__category-line--left"
+                                                aria-hidden="true"
+                                            />
+                                            <p className="pc__category">
+                                                {t(elm.category_name)}
+                                            </p>
+                                            <span
+                                                className="pc__category-line pc__category-line--right"
+                                                aria-hidden="true"
+                                            />
+                                        </div>
+                                    ) : (
+                                        <p className="pc__category">
+                                            {t(elm.category_name)}
+                                        </p>
+                                    )}
                                     <h6 className="pc__title">
                                         <Link
                                             href={`/${locale}/shop/${removeSpecialCharactersAndAmp(

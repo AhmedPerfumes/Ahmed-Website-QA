@@ -22,10 +22,12 @@ async function getOrderDetails(order_id) {
   //     order_number: order_id
   //   })
   // });
+  const origin = process.env.NEXT_PUBLIC_DEFAULT_ORIGIN || "https://qa.ahmedalmaghribi.com";
   const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}api/orderDetails`, { 
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
+      'Origin': origin,
     },
     body: JSON.stringify({
       order_number: order_id

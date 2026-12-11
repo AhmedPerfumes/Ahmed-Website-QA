@@ -17,10 +17,12 @@ import MobileFooter2 from "@/components/footers/MobileFooter2";
 
 async function getBlog(blogName) {
   // console.log(`${process.env.NEXT_PUBLIC_API_URL}api/getBlogDetails?blog=${blogName.split("-").join(" ").toUpperCase()}`);
+  const origin = process.env.NEXT_PUBLIC_DEFAULT_ORIGIN || "https://qa.ahmedalmaghribi.com";
   const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}api/getBlogDetails`, {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
+      'Origin': origin,
     },
     body: JSON.stringify({
       // blog: blogName.split("-").join(" ").toUpperCase(),
@@ -49,12 +51,14 @@ async function getBlogSEO(blogName) {
   //     product: product.split("-").join(" ").toUpperCase(),
   //   })
   // });
+  const origin = process.env.NEXT_PUBLIC_DEFAULT_ORIGIN || "https://qa.ahmedalmaghribi.com";
   const response = await fetch(
       `${process.env.NEXT_PUBLIC_API_URL}api/blogSEO`,
       {
           method: "POST",
           headers: {
               "Content-Type": "application/json",
+              "Origin": origin,
           },
           body: JSON.stringify({
             blog: blogName.split("-").join(" ").toUpperCase(),

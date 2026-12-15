@@ -50,7 +50,7 @@ export default function Style2({ category, subcategory, products: initialProduct
 
         const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}api/products/live-status`, {
           method: 'POST',
-          header: {
+          headers: {
             'Content-Type': 'application/json',
           },
           body: JSON.stringify({ product_ids: productIds })

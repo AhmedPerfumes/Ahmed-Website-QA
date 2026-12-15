@@ -17,40 +17,95 @@ import Base from "./New/base";
 import ProductInfoTabs from "./New/ProductInfoTabs/ProductInfoTabs";
 import ItemFamilySlider from "./New/ItemFamilySlider";
 
-export default function SingleProduct11({ category, subcategory, product }) {
+export default function SingleProduct11({ category, subcategory, product: initialProduct }) {
   const { isLoading: isMenuLoading, error: isMenuError, currency } = useMenu();
   const { cartProducts, setCartProducts } = useContextElement();
   const [quantity, setQuantity] = useState(1);
   const [error, setError] = useState(null);
   const locale = useLocale();
   const t = useTranslations();
+  const [product, setProduct] = useState(initialProduct || {});
+
+  useEffect(() => {
+    if (initialProduct?.product_id !== product?.product_id) {
+      setProduct(initialProduct || {});
+    }
+
+    const fetchLiveStatus = async () => {
+      if (!initialProduct?.product_id) return;
+      try {
+        const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}api/products/live-status`, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({ product_ids: [initialProduct.product_id] }),
+        });
+
+        if (!response.ok) return;
+        const liveData = await response.json();
+        if (Array.isArray(liveData) && liveData.length > 0) {
+          const liveItem = liveData[0];
+          setProduct((prev) => ({
+            ...prev,
+            product_qty: liveItem.product_qty,
+            price: liveItem.price,
+            sale_price: liveItem.sale_price,
+            discount: liveItem.discount,
+            maximum_order_quantity: liveItem.maximum_order_quantity,
+          }));
+        }
+      } catch (err) {
+        console.error("Live product hydration failed", err);
+      }
+    };
+
+    fetchLiveStatus();
+  }, [initialProduct?.product_id]);
+
   const productName = locale === 'ar' ? (product?.product_name_ar ? he.decode(product.product_name_ar) : (product?.product_name ? t(product.product_name) : '')) : (product?.product_name ? he.decode(product.product_name) : '');
 
   const isIncludeCard = () => {
     const item = cartProducts.filter((elm) => elm.product_id == product.product_id)[0];
     return item;
   };
-  console.log(product, "prodd")
-  const setQuantityCartItem = (id, quantity) => {
+
+  const setQuantityCartItem = (id, nextQuantity, maxOrderQty = product?.maximum_order_quantity) => {
+    const qty = Number(nextQuantity);
+    if (qty < 1) return;
+
+    const stock = Number(product.product_qty);
+    const maxOrder = Number(maxOrderQty);
+    const limit = maxOrder && maxOrder > 0 ? Math.min(maxOrder, stock) : stock;
+    const withinStock = Number.isNaN(stock) || qty <= stock;
+    const withinLimit = Number.isNaN(limit) || qty <= limit;
+
     if (isIncludeCard()) {
-      if (quantity >= 1 && quantity <= product.product_qty) {
+      if (withinStock && withinLimit) {
         setError(null);
-        const item = cartProducts.filter((elm) => elm.product_id == id)[0];
         const items = [...cartProducts];
-        const itemIndex = items.indexOf(item);
-        item.quantity = quantity;
-        items[itemIndex] = item;
+        const itemIndex = items.findIndex((elm) => elm.product_id == id);
+        if (itemIndex !== -1) {
+          items[itemIndex] = { ...items[itemIndex], quantity: qty };
+        }
         setCartProducts(items);
       } else {
-        setError("Quantity is more than available quantity");
+        setError(
+          !withinStock
+            ? "Quantity is more than available quantity"
+            : `Maximum allowed quantity is ${limit}`
+        );
       }
     } else {
-      setQuantity((quantity <= product.product_qty && quantity >= 1) ? quantity : product.product_qty);
-      setError(null);
-      if (quantity > product.product_qty) {
-        setError("Quantity is more than available quantity");
-      } else {
+      if (withinStock && withinLimit) {
+        setQuantity(qty);
         setError(null);
+      } else {
+        setError(
+          !withinStock
+            ? "Quantity is more than available quantity"
+            : `Maximum allowed quantity is ${limit}`
+        );
       }
     }
   };
@@ -182,23 +237,29 @@ export default function SingleProduct11({ category, subcategory, product }) {
                       readOnly
                     />
                     <div
-                      onClick={() =>
-                        setQuantityCartItem(
-                          product.product_id,
-                          isIncludeCard()?.quantity - 1 || quantity - 1
-                        )
-                      }
+                      onClick={() => {
+                        const currentQty = Number(isIncludeCard()?.quantity ?? quantity);
+                        if (currentQty > 1) {
+                          setQuantityCartItem(
+                            product.product_id,
+                            currentQty - 1,
+                            product?.maximum_order_quantity
+                          );
+                        }
+                      }}
                       className="qty-control__reduce"
                     >
                       -
                     </div>
                     <div
-                      onClick={() =>
+                      onClick={() => {
+                        const currentQty = Number(isIncludeCard()?.quantity ?? quantity);
                         setQuantityCartItem(
                           product.product_id,
-                          isIncludeCard()?.quantity + 1 || quantity + 1
-                        )
-                      }
+                          currentQty + 1,
+                          product?.maximum_order_quantity
+                        );
+                      }}
                       className="qty-control__increase"
                     >
                       +

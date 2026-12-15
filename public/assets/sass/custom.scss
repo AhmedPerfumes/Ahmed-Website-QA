@@ -728,7 +728,9 @@ footer {
 
 /* Qatar National Day Theme Carousel & Quantity Selector Overrides */
 .swiper-slide.product-card--qa-theme {
+  flex: 0 0 auto !important;
   height: auto !important;
+  align-items: stretch !important;
   box-sizing: border-box;
 }
 

@@ -725,8 +725,19 @@ $card-image-height: 121.212122%;
 .product-card--qa-theme:not(.featured-card) {
   display: flex;
   flex-direction: column;
-  flex: 1 1 auto;
+  align-items: stretch;
   height: auto;
+
+  .product-card-wrapper > & {
+    flex: 1 1 auto;
+  }
+
+  &.swiper-slide {
+    flex: 0 0 auto !important;
+    height: auto !important;
+    align-items: stretch !important;
+    box-sizing: border-box;
+  }
   isolation: isolate;
   border-radius: 12px;
   background: radial-gradient(
@@ -856,6 +867,7 @@ $card-image-height: 121.212122%;
   }
 
   .pc__img-wrapper {
+    width: 100%;
     padding-top: 108.75%;
     border: none !important;
     overflow: visible !important;

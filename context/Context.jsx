@@ -10,6 +10,23 @@ export const useContextElement = () => {
 const cartReducer = (state, action) => {
   switch (action.type) {
     case 'ADD_PRODUCT': {
+      const incomingIsGift = Boolean(action.payload?.is_gift);
+      const rawStock = action.payload?.product_qty;
+      const rawMaxOrder = action.payload?.maximum_order_quantity;
+      const stockLimit =
+        !incomingIsGift && rawStock !== undefined && rawStock !== null && !Number.isNaN(Number(rawStock))
+          ? Number(rawStock)
+          : Infinity;
+      const maxOrderLimit =
+        !incomingIsGift && rawMaxOrder !== undefined && rawMaxOrder !== null && Number(rawMaxOrder) > 0
+          ? Number(rawMaxOrder)
+          : Infinity;
+      const allowedMax = Math.min(stockLimit, maxOrderLimit);
+
+      if (!incomingIsGift && allowedMax <= 0) {
+        return { ...state, isProcessing: false };
+      }
+
       const existingProduct = state.products.find(
         (p) =>
           p.product_id === action.payload.product_id &&
@@ -19,12 +36,17 @@ const cartReducer = (state, action) => {
       let updatedProducts;
 
       if (existingProduct) {
-        updatedProducts = state.products.map((p) =>
-          p.product_id === action.payload.product_id &&
-          p.campaign === action.payload.campaign
-            ? { ...p, quantity: (p.quantity || 0) + (action.payload.quantity || 1) }
-            : p
-        );
+        updatedProducts = state.products.map((p) => {
+          if (
+            p.product_id === action.payload.product_id &&
+            p.campaign === action.payload.campaign
+          ) {
+            const nextQty = (Number(p.quantity) || 0) + (Number(action.payload.quantity) || 1);
+            const clampedQty = Number.isFinite(allowedMax) ? Math.min(nextQty, allowedMax) : nextQty;
+            return { ...p, quantity: clampedQty };
+          }
+          return p;
+        });
 
         return {
           ...state,
@@ -34,9 +56,12 @@ const cartReducer = (state, action) => {
         };
       }
 
+      const initialQty = Number(action.payload.quantity) || 1;
+      const clampedInitialQty = Number.isFinite(allowedMax) ? Math.min(initialQty, allowedMax) : initialQty;
+
       updatedProducts = [
         ...state.products,
-        { ...action.payload, quantity: action.payload.quantity || 1 },
+        { ...action.payload, quantity: clampedInitialQty },
       ];
 
       return {

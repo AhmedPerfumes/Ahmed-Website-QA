@@ -1,5 +1,6 @@
 "use client";
 import { useContextElement } from "@/context/Context";
+import React, { useEffect, useState } from "react";
 import { products51 } from "@/data/products/fashion";
 import Link from "next/link";
 import { Navigation, Pagination } from "swiper/modules";
@@ -20,6 +21,54 @@ export default function RelatedSlider({ relatedProds }) {
   const locale = useLocale();
   const t = useTranslations();
   const isQaTheme = useQaTheme();
+  const [products, setProducts] = useState(relatedProds || []);
+
+  useEffect(() => {
+    const initialList = Array.isArray(relatedProds) ? relatedProds : [];
+    setProducts(initialList);
+
+    const fetchLiveStatus = async () => {
+      try {
+        const productIds = initialList.map((p) => p?.product_id).filter(Boolean);
+        if (productIds.length === 0) return;
+
+        const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}api/products/live-status`, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({ product_ids: productIds }),
+        });
+
+        if (!response.ok) return;
+        const liveData = await response.json();
+        if (!Array.isArray(liveData)) return;
+
+        setProducts((prevProducts) =>
+          prevProducts.map((prevProd) => {
+            const liveMatch = liveData.find(
+              (l) => Number(l.product_id) === Number(prevProd.product_id)
+            );
+            if (liveMatch) {
+              return {
+                ...prevProd,
+                product_qty: liveMatch.product_qty,
+                price: liveMatch.price,
+                sale_price: liveMatch.sale_price,
+                discount: liveMatch.discount,
+                maximum_order_quantity: liveMatch.maximum_order_quantity,
+              };
+            }
+            return prevProd;
+          })
+        );
+      } catch (error) {
+        console.error("Failed to hydrate related products live data", error);
+      }
+    };
+
+    fetchLiveStatus();
+  }, [relatedProds]);
   const { toggleWishlist, isAddedtoWishlist } = useContextElement();
   const { setQuickViewItem } = useContextElement();
   const { addProductToCart, isAddedToCartProducts } = useContextElement();
@@ -28,7 +77,7 @@ export default function RelatedSlider({ relatedProds }) {
     slidesPerView: 4,
     slidesPerGroup: 4,
     effect: "none",
-    loop: true,
+    loop: Boolean(products && products.length > 4),
     modules: [Pagination, Navigation],
     pagination: {
       el: "#related_products .products-pagination",
@@ -145,7 +194,7 @@ export default function RelatedSlider({ relatedProds }) {
 
   return (
     <section className="products-carousel container">
-      {relatedProds &&
+      {products && products.length > 0 &&
         <h2 className="h3 text-uppercase mb-4 pb-xl-2 mb-xl-4">
           Related <strong>Products</strong>
         </h2>
@@ -157,7 +206,7 @@ export default function RelatedSlider({ relatedProds }) {
           className="swiper-container js-swiper-slider"
           data-settings=""
         >
-          {relatedProds && relatedProds.map((elm, i) => (
+          {products && products.map((elm, i) => (
             <SwiperSlide key={i} className={`swiper-slide product-card${isQaTheme ? " product-card--qa-theme" : ""}`}>
               {isQaTheme && (
                 <>

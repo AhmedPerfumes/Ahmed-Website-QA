@@ -21,9 +21,9 @@ export default function Categories({ description, subCategories }) {
         // style={{ backgroundColor: "#faf9f8" }}
       >
         <div className="shop-categories position-relative">
-          <h2 className="h3 pb-3 mb-4 fw-normal text-uppercase text-center">
+          <h1 className="h3 pb-3 mb-4 fw-normal text-uppercase text-center">
             {subcategory == null ? t(category.split("-").join(" ").charAt(0).toUpperCase()+ category.slice(1)) : t(subcategory.split("-").join(" "))}
-          </h2>
+          </h1>
         </div>
       </section>
       {subcategory == null ? <Categoriess subCategories={ subCategories }/> : null}

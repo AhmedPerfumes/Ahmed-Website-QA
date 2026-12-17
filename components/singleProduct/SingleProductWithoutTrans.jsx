@@ -205,7 +205,7 @@ export default function SingleProduct11({ category, subcategory, product }) {
             <div className="product-single__short-desc">
               <div dangerouslySetInnerHTML={{ __html: product.description }}></div>
             </div>
-            <h6 style={{ color: "red" }}>{error && error}</h6>
+            <p style={{ color: "red" }}>{error && error}</p>
             <form onSubmit={(e) => e.preventDefault()}>
               {product.product_qty > 0 &&
               <div className="product-single__addtocart">

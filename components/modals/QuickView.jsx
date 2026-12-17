@@ -330,7 +330,7 @@ export default function QuickView() {
                 <div dangerouslySetInnerHTML={{ __html: quickViewItem.description }}>
                 </div>
               </div>
-              <h6 style={{ color: "red" }}>{error && error}</h6>
+              <p style={{ color: "red" }}>{error && error}</p>
               <form onSubmit={(e) => e.preventDefault()}>
                 {/* <div className="product-single__swatches">
                   <div className="product-swatch text-swatches">

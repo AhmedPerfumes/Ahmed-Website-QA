@@ -1,10 +1,18 @@
-# Block Amazon's Product Discovery bot
-User-agent: AmazonProductDiscovery
+"User-agent: AmazonProductDiscovery
 Disallow: /
 
-# Allow everything else
 User-agent: *
-Disallow: 
+Allow: /
 
+# User-account / transactional pages
+Disallow: /*/shop-cart
+Disallow: /*/login_register
+Disallow: /*/reset_password
+
+# Internal search results
+Disallow: /*?q=
+Disallow: /*&q=
+
+# Sitemaps
 Sitemap: https://qa.ahmedalmaghribi.com/assets/sitemap.xml
-Sitemap: https://qa.ahmedalmaghribi.com/assets/sitemap-ar.xml
+Sitemap: https://qa.ahmedalmaghribi.com/assets/sitemap-ar.xml"

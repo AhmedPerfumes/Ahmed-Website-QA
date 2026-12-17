@@ -58,29 +58,27 @@ export default function Hero() {
                         </div>
                         <div className="slideshow-text container position-absolute start-50 top-50 translate-middle">
                             {elm.title && (
-                                <h6
+                                <><h6
                                     className={`t-subtitle text-uppercase fs-base fw-medium animate animate_fade animate_btt animate_delay-3`} style={{ 'color': elm.color}}
                                 >
                                     {t(elm.season)}
                                 </h6>
-                            )}
-                            <h2
-                                className={`h1 fw-normal mb-0 animate animate_fade animate_btt animate_delay-5`} style={{ 'color': elm.color}}
-                            >
-                                {t(elm.title)}
-                            </h2>
-                            <h2
-                                className={`h1 fw-bold mb-2 animate animate_fade animate_btt animate_delay-5`} style={{ 'color': elm.color}}
-                            >
-                                {t(elm.sub_title)}
-                            </h2>
-                            {elm.title && (
+                                <h2
+                                    className={`h1 fw-normal mb-0 animate animate_fade animate_btt animate_delay-5`} style={{ 'color': elm.color}}
+                                >
+                                    {t(elm.title)}
+                                </h2>
+                                <h2
+                                    className={`h1 fw-bold mb-2 animate animate_fade animate_btt animate_delay-5`} style={{ 'color': elm.color}}
+                                >
+                                    {t(elm.sub_title)}
+                                </h2>
                                 <Link
                                     href={`${locale}/${elm.link}`}
                                     className={`btn-link btn-link_lg default-underline text-uppercase fw-medium animate animate_fade animate_btt animate_delay-7`} style={{ 'color': elm.color}}
                                 >
                                     {t("Discover More")}
-                                </Link>
+                                </Link></>
                             )}
                         </div>
                     </div>

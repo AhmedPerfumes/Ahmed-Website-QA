@@ -123,12 +123,12 @@ export default function NewsLetter({ popUp }) {
                         {/* Content Section */}
                         <div className="col-md-4 p-0 d-flex align-items-center text-center">
                             <div className="block-newsletter w-100 px-3 py-4">
-                                <h3
+                                <p
                                     className="section-title fw-normal mb-3"
                                     style={{ color: "#5c6137" }}
                                 >
                                     {title}
-                                </h3>
+                                </p>
                                 <p className="mb-3" style={{ fontSize: "1rem", color: "#333" }}>
                                     {description}
                                 </p>

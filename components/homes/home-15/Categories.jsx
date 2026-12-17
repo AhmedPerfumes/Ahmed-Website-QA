@@ -126,9 +126,9 @@ export default function Categories({ section }) {
     } else if (section === "sectionTop") {
         categoryRend = (
             <>
-                <h2 className="section-head section-title text-uppercase fs-25 fw-medium text-center mb-2">
+                <h1 className="section-head section-title text-uppercase fs-25 fw-medium text-center mb-2">
                     {t("Cherished by All")}
-                </h2>
+                </h1>
                 <p className="fs-15 mb-4 pb-xl-2 mb-xl-4 text-secondary text-center section-paragraph">
                     {t(
                         "Long-lasting fragrance in every drop"

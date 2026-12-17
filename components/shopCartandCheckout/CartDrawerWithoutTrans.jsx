@@ -133,7 +133,7 @@ export default function CartDrawer() {
             className="btn-close-lg js-close-aside btn-close-aside ms-auto"
           ></button>
         </div>
-        <h6 style={{ color: "red" }}>{error && error}</h6>
+        <p style={{ color: "red" }}>{error && error}</p>
         {cartProducts.length ? (
           <div className="aside-content cart-drawer-items-list">
             {cartProducts.map((elm, i) => (

@@ -137,14 +137,44 @@ const ProductSchema = ({ category, subcategory, product }) => {
 };
 
 export async function generateMetadata({ params }) {
+  const { locale } = params;
   const [categoryName, subCategoryName, product] = params.product;
+
+  const baseUrl = process.env.NEXT_PUBLIC_DEFAULT_ORIGIN;
+
+  const canonicalUrl = `${baseUrl}/${locale}/shop/${categoryName}/${subCategoryName}/${product}`;
 
   try {
       const data = await getProductSEO(categoryName, subCategoryName, product);
       // console.log(JSON.parse(data.meta_value)[0]);
+      const meta = JSON.parse(data.meta_value)[0] || {};
+
+        // Select Arabic SEO fields only if locale is ar and values exist
+      const seoTitle =
+          locale === "ar" && meta.seo_title_ar
+              ? meta.seo_title_ar
+              : meta.seo_title;
+
+      const seoDescription =
+          locale === "ar" && meta.seo_description_ar
+              ? meta.seo_description_ar
+              : meta.seo_description;
+
       return {
-          title: JSON.parse(data.meta_value)[0]?.seo_title ? `${JSON.parse(data.meta_value)[0]?.seo_title}` : "Buy Best Perfumes Online | Ahmed Al Maghribi Perfumes",
-          description: JSON.parse(data.meta_value)[0]?.seo_description ? JSON.parse(data.meta_value)[0]?.seo_description?.replace(/<\/?[^>]+(>|$)/g, "").trim() : "Buy Best Perfumes Online Ahmed Al Maghribi Perfumes."
+            metadataBase: new URL(baseUrl),
+            title: seoTitle ? `${seoTitle}` : "Buy Best Perfumes Online | Ahmed Al Maghribi Perfumes",
+            description: seoDescription ? seoDescription.replace(/<\/?[^>]+(>|$)/g, "").trim() : "Buy Best Perfumes Online Ahmed Al Maghribi Perfumes.",
+            icons: {
+              icon: "/assets/images/ahmed-favicons.png",
+            },
+            alternates: {
+              canonical: canonicalUrl,
+              languages: {
+                  en: `${baseUrl}/en/shop/${categoryName}/${subCategoryName}/${product}`,
+                  ar: `${baseUrl}/ar/shop/${categoryName}/${subCategoryName}/${product}`,
+                  "x-default": `${baseUrl}/en/shop/${categoryName}/${subCategoryName}/${product}`,
+              },
+            },
           // openGraph: {
           //     // title: data.product_name,
           //     // description: data.description.replace(/<\/?[^>]+(>|$)/g, "").trim(),

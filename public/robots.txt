@@ -1,4 +1,4 @@
-"User-agent: AmazonProductDiscovery
+User-agent: AmazonProductDiscovery
 Disallow: /
 
 User-agent: *
@@ -15,4 +15,4 @@ Disallow: /*&q=
 
 # Sitemaps
 Sitemap: https://qa.ahmedalmaghribi.com/assets/sitemap.xml
-Sitemap: https://qa.ahmedalmaghribi.com/assets/sitemap-ar.xml"
+Sitemap: https://qa.ahmedalmaghribi.com/assets/sitemap-ar.xml

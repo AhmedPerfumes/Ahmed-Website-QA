@@ -9,13 +9,34 @@ import React from "react";
 // import Loader from "@/components/loader/Loader";
 import CityWalk from "@/components/campagin/Citywalk";
 
-export const metadata = {
-  title: "Buy Best Perfumes Online | Ahmed Al Maghribi Perfumes",
-  description: "Buy Best Perfumes Online Ahmed Al Maghribi Perfumes.",
-  icons: {
-      icon: "/assets/images/ahmed-favicon.png",
-  },
-};
+export async function generateMetadata({ params }) {
+  const { locale } = params;
+  const isAr = locale === "ar";
+  const baseUrl =
+    process.env.NEXT_PUBLIC_DEFAULT_ORIGIN || "https://qa.ahmedalmaghribi.com";
+  const canonicalUrl = `${baseUrl}/${locale}/sale`;
+
+  return {
+    metadataBase: new URL(baseUrl),
+    title: isAr
+      ? "تخفيضات | اشترِ أفضل العطور العربية أونلاين | عطور في قطر"
+      : "Sale | Buy Best Arabic Perfumes Online | Perfumes in Qatar",
+    description: isAr
+      ? "تسوق عطور أحمد المغربي والعود والبخور والزيوت العطرية المركزة. اشترِ العطور عبر الإنترنت في قطر بعروض حصرية. الكمية محدودة، اطلب الآن!"
+      : "Shop Ahmed Al Maghribi perfumes, oud, bakhoor & concentrated oil. Buy perfume online in Qatar with exclusive offers. Limited stock, order now!",
+    icons: {
+      icon: "/assets/images/ahmed-favicons.png",
+    },
+    alternates: {
+      canonical: canonicalUrl,
+      languages: {
+        en: `${baseUrl}/en/sale`,
+        ar: `${baseUrl}/ar/sale`,
+        "x-default": `${baseUrl}/en/sale`,
+      },
+    },
+  };
+}
 
 const Citywalk = () => {
   return (

@@ -12,13 +12,14 @@ export const renderPrice = (product, currency) => {
     const discountType = product.discount.discount_type || "percent"; // default
     const value = parseFloat(product.discount.value);
     const price = parseFloat(product.price);
+    const formattedPrice = price.toFixed(currency.decimals);
 
     if (discountType === "percent") {
       const discounted = (price - (price * value) / 100).toFixed(currency.decimals);
       return (
         <>
           <span className="money price price-old">
-            {currency.symbol}{price}
+            {currency.symbol}{formattedPrice}
           </span>
           <span className="money price price-sale">
             {currency.symbol}{discounted}
@@ -32,7 +33,7 @@ export const renderPrice = (product, currency) => {
       return (
         <>
           <span className="money price price-old">
-            {currency.symbol}{price}
+            {currency.symbol}{formattedPrice}
           </span>
           <span className="money price price-sale">
             {currency.symbol}{discounted}
@@ -44,7 +45,7 @@ export const renderPrice = (product, currency) => {
 
   return (
     <span className="money price">
-      {currency.symbol}{product.price}
+      {currency.symbol}{parseFloat(product.price).toFixed(currency.decimals)}
     </span>
   );
 };

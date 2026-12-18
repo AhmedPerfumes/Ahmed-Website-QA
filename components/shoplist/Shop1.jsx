@@ -21,6 +21,7 @@ import Slider from "rc-slider";
 
 import { useLocale, useTranslations } from 'next-intl';
 import { useMenu } from '@/context/MenuContext';
+import { renderPrice } from "@/utlis/priceRenderer";
 import { useQaTheme } from "@/utils/qaTheme";
 import {
   QaRibbonTopRight,
@@ -222,38 +223,6 @@ export default function Shop1({ search }) {
   //     return <span className="money price">{elm?.price}{ currency.symbol }</span>;
   //   }
   // };
-
-  const fmt = (v) => `${Number(v).toFixed(3)}${currency.symbol}`;
-  const discPrice = (elm) => {
-    const currentUTC = new Date(); // Current UTC time
-    const base = Number(elm.price);
-    const currentGST = new Date(currentUTC.getTime() + (4 * 60 * 60 * 1000)); // Add 4 hours for GST
-    const current_date_time = currentGST.toISOString().slice(0, 19).replace("T", " ");
-    console.log(elm, "elm");
-
-    if (elm?.discount?.discount_type == "percent") {
-      const sale = base - (base * Number(elm.discount.value || 0)) / 100;
-      return (
-        <>
-          <span className="money price price-old">{fmt(base)}</span>{" "}
-          <span className="money price price-sale">{fmt(sale)}</span>
-        </>
-      );
-    } else if (elm?.discount?.discount_type == "amount") {
-      const sale = base - Number(elm.discount.value || 0);
-      return (
-        <>
-          <span className="money price price-old">{fmt(base)}</span>{" "}
-          <span className="money price price-sale">{fmt(sale)}</span>
-        </>
-      );
-      //   }  else if(elm?.sale_price) {
-      //   return <><span className="money price price-old">{elm?.price}{ currency.symbol }</span> <span className="money price price-sale"> {(elm.price - (elm.price / 100 * elm.sale_price)).toFixed(currency.decimals)}{ currency.symbol }</span></>;
-    }
-    else {
-      return <span className="money price">{elm?.price}{currency.symbol}</span>;
-    }
-  };
 
   return (
     <>
@@ -463,97 +432,97 @@ export default function Shop1({ search }) {
                       </div>
                     </>
                   ) : (
-                  <Swiper
-                    className="swiper swiper-container swiper-initialized swiper-horizontal swiper-backface-hidden background-img js-swiper-slider"
-                    slidesPerView={1}
-                    modules={[Navigation]}
-                    navigation={{
-                      prevEl: ".prev" + i,
-                      nextEl: ".next" + i,
-                    }}
-                  >
-                    {/* {elm?.images && JSON.parse(elm.images).map((image, ind) => ( */}
-                    <SwiperSlide key={i} className="swiper-slide">
-                      <Link href={`/${locale}/shop/${removeSpecialCharactersAndAmp(elm.category_name).split(' ').join('-').toLowerCase()}/${isSubcategory(elm.category_name.split(' ').join('-').toLowerCase(), elm.subcategory)}/${removeSpecialCharactersAndAmp(elm.product_name).split(' ').join('-').toLowerCase()}`}>
-                        {elm?.images &&
-                          // JSON.parse(elm.images).map((image, ind) => (
-                          <>
-                            {JSON.parse(elm.images)[0] && <Image
-                              loading="lazy"
-                              src={`${process.env.NEXT_PUBLIC_API_URL}storage/${JSON.parse(elm.images)[0]}`}
-                              width="330"
-                              height="400"
-                              alt="img"
-                              className="pc__img"
-                            />
-                            }
+                    <Swiper
+                      className="swiper swiper-container swiper-initialized swiper-horizontal swiper-backface-hidden background-img js-swiper-slider"
+                      slidesPerView={1}
+                      modules={[Navigation]}
+                      navigation={{
+                        prevEl: ".prev" + i,
+                        nextEl: ".next" + i,
+                      }}
+                    >
+                      {/* {elm?.images && JSON.parse(elm.images).map((image, ind) => ( */}
+                      <SwiperSlide key={i} className="swiper-slide">
+                        <Link href={`/${locale}/shop/${removeSpecialCharactersAndAmp(elm.category_name).split(' ').join('-').toLowerCase()}/${isSubcategory(elm.category_name.split(' ').join('-').toLowerCase(), elm.subcategory)}/${removeSpecialCharactersAndAmp(elm.product_name).split(' ').join('-').toLowerCase()}`}>
+                          {elm?.images &&
+                            // JSON.parse(elm.images).map((image, ind) => (
+                            <>
+                              {JSON.parse(elm.images)[0] && <Image
+                                loading="lazy"
+                                src={`${process.env.NEXT_PUBLIC_API_URL}storage/${JSON.parse(elm.images)[0]}`}
+                                width="330"
+                                height="400"
+                                alt="img"
+                                className="pc__img"
+                              />
+                              }
 
-                            {JSON.parse(elm.images)[1] && <Image
-                              loading="lazy"
-                              src={`${process.env.NEXT_PUBLIC_API_URL}storage/${JSON.parse(elm.images)[1]}`}
-                              width="330"
-                              height="400"
-                              alt="img"
-                              className="pc__img pc__img-second"
-                            />
-                            }
-                          </>
-                          // ))
-                        }
-                      </Link>
-                      {elm?.label_name && (
-                        <div
-                          style={{ backgroundColor: elm.label_color }}
-                          className="product-label text-uppercase text-white top-0 right-0 left-auto mt-2 mx-2"
-                        >
-                          {elm?.label_name}
-                        </div>
-                      )}
-                      {elm.product_qty <= 0 ? (
-                        <div
-                          style={{ backgroundColor: '#dc3545' }}
-                          className="product-label text-uppercase text-white top-0 left-0 mt-2 mx-2"
-                        >
-                          Out Of Stock
-                        </div>
-                      ) : (
-                        elm.discount && (
+                              {JSON.parse(elm.images)[1] && <Image
+                                loading="lazy"
+                                src={`${process.env.NEXT_PUBLIC_API_URL}storage/${JSON.parse(elm.images)[1]}`}
+                                width="330"
+                                height="400"
+                                alt="img"
+                                className="pc__img pc__img-second"
+                              />
+                              }
+                            </>
+                            // ))
+                          }
+                        </Link>
+                        {elm?.label_name && (
                           <div
-                            style={{ backgroundColor: '#198754' }}
+                            style={{ backgroundColor: elm.label_color }}
+                            className="product-label text-uppercase text-white top-0 right-0 left-auto mt-2 mx-2"
+                          >
+                            {elm?.label_name}
+                          </div>
+                        )}
+                        {elm.product_qty <= 0 ? (
+                          <div
+                            style={{ backgroundColor: '#dc3545' }}
                             className="product-label text-uppercase text-white top-0 left-0 mt-2 mx-2"
                           >
-                            {elm.discount.discount_type === "percent" ? `Sale ${elm.discount.value}%` : "Sale"}
+                            Out Of Stock
                           </div>
-                        )
-                      )}
-                    </SwiperSlide>
-                    {/* ))} */}
+                        ) : (
+                          elm.discount && (
+                            <div
+                              style={{ backgroundColor: '#198754' }}
+                              className="product-label text-uppercase text-white top-0 left-0 mt-2 mx-2"
+                            >
+                              {elm.discount.discount_type === "percent" ? `Sale ${elm.discount.value}%` : "Sale"}
+                            </div>
+                          )
+                        )}
+                      </SwiperSlide>
+                      {/* ))} */}
 
-                    <span
-                      className={`cursor-pointer pc__img-prev ${"prev" + i} `}
-                    >
-                      <svg
-                        width="7"
-                        height="11"
-                        viewBox="0 0 7 11"
-                        xmlns="http://www.w3.org/2000/svg"
+                      <span
+                        className={`cursor-pointer pc__img-prev ${"prev" + i} `}
                       >
-                        <use href="#icon_prev_sm" />
-                      </svg>
-                    </span>
-                    <span
-                      className={`cursor-pointer pc__img-next ${"next" + i} `}
-                    >
-                      <svg
-                        width="7"
-                        height="11"
-                        viewBox="0 0 7 11"
-                        xmlns="http://www.w3.org/2000/svg"
+                        <svg
+                          width="7"
+                          height="11"
+                          viewBox="0 0 7 11"
+                          xmlns="http://www.w3.org/2000/svg"
+                        >
+                          <use href="#icon_prev_sm" />
+                        </svg>
+                      </span>
+                      <span
+                        className={`cursor-pointer pc__img-next ${"next" + i} `}
                       >
-                        <use href="#icon_next_sm" />
-                      </svg>
-                    </span>
-                  </Swiper>
+                        <svg
+                          width="7"
+                          height="11"
+                          viewBox="0 0 7 11"
+                          xmlns="http://www.w3.org/2000/svg"
+                        >
+                          <use href="#icon_next_sm" />
+                        </svg>
+                      </span>
+                    </Swiper>
                   )}
                   {
                     isAddedToCartProducts(elm?.product_id) ?
@@ -610,7 +579,7 @@ export default function Shop1({ search }) {
                         </span>
                       </>
                     ) : ( */}
-                    {discPrice(elm)}
+                    {renderPrice(elm, currency)}
                     {/* )} */}
                   </div>
                   {/* {elm.colors && (

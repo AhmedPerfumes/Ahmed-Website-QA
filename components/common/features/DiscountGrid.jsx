@@ -261,7 +261,7 @@ function DiscountGrid({ title, onlyDiscounted = false }) {
                   {/* ✅ Add to Cart Button */}
                   {elm.product_qty > 0 && (
                     <button
-                      className="pc__atc btn anim_appear-bottom position-absolute border-0 text-uppercase fw-medium"
+                      className="pc__atc btn anim_appear-bottom position-absolute border-0 text-uppercase fw-medium js-add-cart js-open-aside"
                       onClick={() =>
                         addProductToCart({
                           ...elm,

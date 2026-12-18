@@ -31,13 +31,40 @@ import Script from "next/script";
 import { ToastContainer } from "react-toastify";
 import IntlProviderClient from "./IntlProviderClient";
 
-export const metadata = {
+// export const metadata = {
+//     title: "Buy Best Perfumes Online | Ahmed Al Maghribi Perfumes",
+//     description: "Buy Best Perfumes Online Ahmed Al Maghribi Perfumes.",
+//     icons: {
+//         icon: "/assets/images/ahmed-favicons.png",
+//     },
+// };
+
+const baseUrl = process.env.NEXT_PUBLIC_DEFAULT_ORIGIN || "https://qa.ahmedalmaghribi.com";
+
+export async function generateMetadata({ params: { locale } }) {
+  return {
+    metadataBase: new URL(baseUrl),
+
     title: "Buy Best Perfumes Online | Ahmed Al Maghribi Perfumes",
-    description: "Buy Best Perfumes Online Ahmed Al Maghribi Perfumes.",
+
+    description:
+      "Buy Best Perfumes Online Ahmed Al Maghribi Perfumes.",
+
     icons: {
-        icon: "/assets/images/ahmed-favicons.png",
+      icon: "/assets/images/ahmed-favicons.png",
     },
-};
+
+    alternates: {
+      canonical: `/${locale}`,
+
+      languages: {
+        en: `${baseUrl}/en`,
+        ar: `${baseUrl}/ar`,
+        "x-default": `${baseUrl}/en`,
+      },
+    },
+  };
+}
 
 // Import English font
 const englishFont = localFont({

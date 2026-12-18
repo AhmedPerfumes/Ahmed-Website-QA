@@ -218,7 +218,7 @@ export default function SingleProduct11({ category, subcategory, product: initia
             <div className="product-single__short-desc">
               <div dangerouslySetInnerHTML={{ __html: getLocalizedText('Description', 'description', 'description_ar') }}></div>
             </div>
-            <h6 style={{ color: "red" }}>{error && error}</h6>
+            <p style={{ color: "red" }}>{error && error}</p>
             <form onSubmit={(e) => e.preventDefault()}>
               {product.product_qty > 0 ? (
                 <div className="product-single__addtocart">

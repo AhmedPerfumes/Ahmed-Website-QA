@@ -94,7 +94,7 @@ export default function Blog1() {
           />
         </div>
         <div className="container">
-          {/* <h2 className="page-title">The Blog</h2> */}
+          {/* <h1 className="page-title">The Blog</h1> */}
           {/* <div className="blog__filter">
             {categories.map((elm, i) => (
               <Link
@@ -111,7 +111,7 @@ export default function Blog1() {
         </div>
       </section>
       <section className="blog-page container">
-        <h2 className="d-none">The Blog</h2>
+        <h1 className="d-none">The Blog</h1>
         <div className="blog-grid row row-cols-1 row-cols-md-2">
           {blogs.map((elm, i) => (
             <div key={i} className="blog-grid__item">

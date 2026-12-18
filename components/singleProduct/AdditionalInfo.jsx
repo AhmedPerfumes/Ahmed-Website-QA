@@ -120,9 +120,9 @@ export default function AdditionalInfo({ product_name, video, title, product }) 
 
       <div className="align-items-lg-center mb-5 mt-5">
         <div className="col-lg-12 d-flex align-items-center justify-content-center mb-5">
-          <h2 className="mb-3 text-white">
+          <p className="mb-3 text-white">
             {title}
-          </h2>
+          </p>
         </div>
         {video &&
           <div className="image-wrapper col-lg-12">

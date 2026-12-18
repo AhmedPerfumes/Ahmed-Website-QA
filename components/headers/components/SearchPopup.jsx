@@ -83,7 +83,7 @@ export default function SearchPopup() {
 
           <div className="search-popup__results">
             <div className="sub-menu search-suggestion">
-              <h6 className="sub-menu__title fs-base">Quicklinks</h6>
+              <p className="sub-menu__title fs-base">Quicklinks</p>
               <ul className="sub-menu__list list-unstyled">
                 <li className="sub-menu__item">
                   <Link href="/shop-2" className="menu-link menu-link_us-s">

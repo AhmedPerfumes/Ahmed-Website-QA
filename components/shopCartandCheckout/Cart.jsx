@@ -240,7 +240,7 @@ export default function Cart() {
       <div className="cart-table__wrapper">
         {cartProducts.length ? (
           <>
-            <h6 style={{ color: "red" }}>{error && error}</h6>
+            <p style={{ color: "red" }}>{error && error}</p>
             <table className="cart-table">
               <thead>
                 <tr>

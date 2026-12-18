@@ -189,7 +189,7 @@ export default function Header14() {
 
               <div className="search-popup__results">
                 <div className="sub-menu search-suggestion">
-                  <h6 className="sub-menu__title fs-base">{t("Quicklinks")}</h6>
+                  <p className="sub-menu__title fs-base">{t("Quicklinks")}</p>
                   <ul className="sub-menu__list list-unstyled">
                     <li className="sub-menu__item">
                       <Link

@@ -30,7 +30,7 @@ export default function Blog3() {
           />
         </div>
         <div className="container">
-          <h2 className="page-title">The Blog</h2>
+          <h1 className="page-title">The Blog</h1>
           <div className="blog__filter">
             {categories.map((elm, i) => (
               <a
@@ -47,7 +47,7 @@ export default function Blog3() {
         </div>
       </section>
       <section className="blog-page container">
-        <h2 className="d-none">The Blog</h2>
+        <h1 className="d-none">The Blog</h1>
         <div className="blog-list">
           {filteredBlogs.map((elm, i) => (
             <div key={i} className="blog-list__item">
